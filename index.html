@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DC CAPE Biology Extension Pack — MYP Biology</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:      #1B3A6B;
+    --navy-dk:   #0F2449;
+    --teal:      #0B6E6E;
+    --gold:      #C99A2E;
+    --gold-lt:   #F4E4BC;
+    --coral:     #C44536;
+    --sage:      #4A7C59;
+    --purple:    #6B4A8B;
+    --cream:     #FAF7F0;
+    --paper:     #F4EDDD;
+    --ink:       #0F1B2D;
+    --muted:     #5A6478;
+    --border:    #D8CFB8;
+    --success:   #2F7A3E;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  /* HEADER */
+  .hero {
+    background: var(--navy);
+    padding: 32px 24px 28px;
+    position: relative; overflow: hidden;
+    border-bottom: 4px solid var(--gold);
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 85% 30%, rgba(201,154,46,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 10% 90%, rgba(11,110,110,0.3) 0%, transparent 60%);
+  }
+  .hero-inner { max-width: 960px; margin: 0 auto; position: relative; }
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+    display: inline-block; padding: 4px 10px;
+    border: 1px solid rgba(201,154,46,0.4); border-radius: 3px;
+  }
+  .hero h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(28px, 5.5vw, 46px); font-weight: 400;
+    color: #fff; line-height: 1; margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold-lt); }
+  .hero-sub {
+    font-size: 14px; color: #B8C6DC; max-width: 640px;
+  }
+
+  /* ACTIVITY TABS */
+  .tabs-bar {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 0; position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 1px 4px rgba(15,36,73,0.06);
+  }
+  .tabs-inner {
+    max-width: 960px; margin: 0 auto;
+    display: flex; overflow-x: auto;
+    padding: 0 16px;
+    scrollbar-width: thin;
+  }
+  .tab {
+    padding: 14px 18px; cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px; font-weight: 600;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.15s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .tab:hover { color: var(--navy); }
+  .tab.active {
+    color: var(--navy);
+    border-bottom-color: var(--gold);
+  }
+  .tab-icon {
+    font-size: 15px;
+    width: 22px; height: 22px; border-radius: 5px;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .tab[data-tab="home"] .tab-icon { background: var(--navy); color: #fff; }
+  .tab[data-tab="cr"] .tab-icon { background: var(--coral); color: #fff; }
+  .tab[data-tab="cluster"] .tab-icon { background: var(--teal); color: #fff; }
+  .tab[data-tab="graph"] .tab-icon { background: var(--sage); color: #fff; }
+  .tab[data-tab="vocab"] .tab-icon { background: var(--purple); color: #fff; }
+
+  /* STAGE */
+  main {
+    max-width: 960px; margin: 0 auto;
+    padding: 28px 24px 60px;
+  }
+  .stage { display: none; }
+  .stage.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HOME GRID */
+  .welcome {
+    background: #fff; border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 30px; margin-bottom: 24px;
+  }
+  .welcome h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 28px; color: var(--navy); font-weight: 400;
+    margin-bottom: 10px; font-style: italic;
+  }
+  .welcome p {
+    font-size: 14.5px; color: #2A3545; line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .activity-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+  }
+  .activity-card {
+    background: #fff;
+    border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    display: flex; flex-direction: column;
+  }
+  .activity-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15,36,73,0.08);
+    border-color: var(--gold);
+  }
+  .activity-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0;
+    height: 4px; border-radius: 12px 12px 0 0;
+  }
+  .activity-card.cr::before { background: var(--coral); }
+  .activity-card.cluster::before { background: var(--teal); }
+  .activity-card.graph::before { background: var(--sage); }
+  .activity-card.vocab::before { background: var(--purple); }
+
+  .card-icon {
+    font-size: 30px; margin-bottom: 10px;
+  }
+  .card-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 20px; font-weight: 400; color: var(--navy);
+    font-style: italic; margin-bottom: 4px;
+  }
+  .card-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 1.5px; color: var(--muted);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .card-desc {
+    font-size: 13.5px; color: #2A3545; line-height: 1.5;
+    flex: 1;
+  }
+  .card-status {
+    margin-top: 12px; padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--muted);
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .card-status.complete { color: var(--success); font-weight: 600; }
+
+  /* ACTIVITY HEADER */
+  .activity-header {
+    background: #fff; border: 1.5px solid var(--border);
+    border-left: 6px solid var(--accent);
+    border-radius: 10px; padding: 18px 22px;
+    margin-bottom: 20px;
+  }
+  .activity-header.cr { --accent: var(--coral); }
+  .activity-header.cluster { --accent: var(--teal); }
+  .activity-header.graph { --accent: var(--sage); }
+  .activity-header.vocab { --accent: var(--purple); }
+  .activity-header h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: 26px; color: var(--navy); font-weight: 400;
+    font-style: italic; margin-bottom: 4px;
+  }
+  .activity-header p {
+    font-size: 13.5px; color: #2A3545; line-height: 1.55;
+  }
+
+  /* GENERIC CALLOUT */
+  .callout {
+    margin: 14px 0; padding: 13px 16px;
+    border-radius: 7px; font-size: 13.5px; line-height: 1.55;
+  }
+  .callout-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 5px; font-weight: 600;
+  }
+  .callout.insight { background: #EBF2F9; border-left: 3px solid var(--navy); }
+  .callout.insight .callout-label { color: var(--navy); }
+  .callout.tip { background: #F3F9EF; border-left: 3px solid var(--sage); }
+  .callout.tip .callout-label { color: var(--sage); }
+  .callout.warn { background: #FDEEE9; border-left: 3px solid var(--coral); }
+  .callout.warn .callout-label { color: var(--coral); }
+  .callout.key { background: #FFF8E8; border-left: 3px solid var(--gold); }
+  .callout.key .callout-label { color: #8B6A1E; }
+
+  /* ═══════════════ CR POWER HOUR ═══════════════ */
+  .cr-prompt {
+    background: #fff; border: 1.5px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 24px; overflow: hidden;
+  }
+  .cr-header {
+    background: var(--coral); color: #fff;
+    padding: 14px 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .cr-num {
+    font-family: 'Instrument Serif', serif;
+    font-size: 28px; font-style: italic; line-height: 1;
+    flex-shrink: 0;
+  }
+  .cr-domain {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.8); text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .cr-title-text {
+    font-family: 'Instrument Serif', serif;
+    font-size: 20px; font-style: italic; font-weight: 400;
+    line-height: 1.15;
+  }
+  .cr-body { padding: 20px 22px; }
+  .cr-scenario {
+    background: var(--paper);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 7px 7px 0;
+    padding: 14px 16px; margin-bottom: 16px;
+    font-size: 14px; line-height: 1.65; color: #2A3545;
+  }
+  .cr-scenario strong { color: var(--navy); }
+  .cr-data-point {
+    background: #F8F4EA;
+    border: 1px dashed var(--gold);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px; color: #2A3545;
+    margin: 10px 0; font-style: italic;
+  }
+  .cr-data-point strong { font-style: normal; color: #8B6A1E; }
+  .cr-task {
+    background: #FFF;
+    border: 1.5px solid var(--coral);
+    border-radius: 8px;
+    padding: 14px 16px; margin: 14px 0;
+  }
+  .cr-task-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 2px; color: var(--coral);
+    text-transform: uppercase; margin-bottom: 8px; font-weight: 600;
+  }
+  .cr-bullets { padding-left: 22px; }
+  .cr-bullets li {
+    font-size: 13.5px; color: #2A3545; line-height: 1.65;
+    margin-bottom: 6px;
+  }
+
+  /* CER Scaffold */
+  .cer-scaffold { margin: 14px 0; }
+  .cer-box {
+    border-radius: 8px; padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .cer-box.c { background: #FCEBE8; border-left: 3px solid var(--coral); }
+  .cer-box.e { background: #FFF4D6; border-left: 3px solid var(--gold); }
+  .cer-box.r { background: #E6F3EC; border-left: 3px solid var(--teal); }
+  .cer-box-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 2px; font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .cer-box.c .cer-box-label { color: var(--coral); }
+  .cer-box.e .cer-box-label { color: #8B6A1E; }
+  .cer-box.r .cer-box-label { color: var(--teal); }
+  .cer-box-hint {
+    font-size: 12.5px; color: #5A5A5A;
+    font-style: italic; margin-bottom: 6px;
+  }
+  .cer-textarea {
+    width: 100%; min-height: 70px; padding: 10px 12px;
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 5px; resize: vertical;
+    font-family: 'Outfit', sans-serif; font-size: 13.5px;
+    color: var(--ink); line-height: 1.5;
+  }
+  .cer-textarea:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+
+  .reveal-model-btn {
+    display: inline-block; background: var(--navy); color: #fff;
+    padding: 9px 16px; border-radius: 6px; border: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 1px; font-weight: 600;
+    text-transform: uppercase; cursor: pointer;
+    margin-top: 10px; transition: background 0.2s;
+  }
+  .reveal-model-btn:hover { background: var(--navy-dk); }
+  .reveal-model-btn.revealed {
+    background: var(--border); color: var(--muted); cursor: default;
+  }
+  .model-response {
+    display: none; margin-top: 14px;
+    background: #F0F7F0; border: 1px solid var(--sage);
+    border-left: 4px solid var(--sage);
+    border-radius: 7px; padding: 14px 16px;
+    font-size: 13.5px; line-height: 1.65;
+  }
+  .model-response.shown { display: block; }
+  .model-response-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--sage); letter-spacing: 2px;
+    font-weight: 600; margin-bottom: 8px; text-transform: uppercase;
+  }
+  .model-bullet {
+    padding: 7px 0; border-bottom: 1px dashed rgba(74,124,89,0.3);
+  }
+  .model-bullet:last-child { border-bottom: none; }
+  .model-bullet strong { color: var(--sage); }
+
+  .self-score {
+    margin-top: 16px; padding: 14px 16px;
+    background: #fff; border: 2px dashed var(--gold);
+    border-radius: 8px;
+  }
+  .score-buttons {
+    display: flex; gap: 8px; margin-top: 8px;
+  }
+  .score-btn {
+    flex: 1; padding: 10px; border: 1.5px solid var(--border);
+    background: #fff; border-radius: 6px; cursor: pointer;
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px; font-style: italic;
+    transition: all 0.15s;
+  }
+  .score-btn:hover { border-color: var(--gold); background: var(--gold-lt); }
+  .score-btn.selected {
+    background: var(--gold); color: #fff; border-color: var(--gold);
+    transform: scale(1.05);
+  }
+
+  /* ═══════════════ CLUSTER PRACTICE ═══════════════ */
+  .cluster-nav {
+    display: flex; gap: 6px; margin-bottom: 16px;
+    overflow-x: auto; padding-bottom: 6px;
+  }
+  .cluster-pill {
+    padding: 8px 14px; border-radius: 99px;
+    border: 1.5px solid var(--border); background: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    cursor: pointer; white-space: nowrap;
+    transition: all 0.15s;
+    color: var(--muted);
+  }
+  .cluster-pill:hover { border-color: var(--teal); color: var(--teal); }
+  .cluster-pill.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+  .cluster-set { display: none; }
+  .cluster-set.active { display: block; animation: fadeIn 0.3s ease; }
+
+  .cluster-stimulus {
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 18px 22px; margin-bottom: 20px;
+    border: 1px solid var(--border);
+  }
+  .cluster-stimulus-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px; font-weight: 400; color: var(--navy);
+    font-style: italic; margin-bottom: 6px;
+  }
+  .cluster-stimulus-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 1.5px; color: var(--teal);
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .cluster-stimulus p {
+    font-size: 14px; line-height: 1.65; color: #2A3545;
+    margin-bottom: 10px;
+  }
+  .cluster-stimulus p strong { color: var(--navy); }
+  .figure {
+    background: #fff;
+    border: 1px dashed var(--border);
+    border-radius: 7px; padding: 12px 14px;
+    margin: 10px 0; font-size: 13px; color: #2A3545;
+    line-height: 1.6; font-style: italic;
+  }
+  .figure strong { font-style: normal; color: var(--teal); }
+  .data-table {
+    width: 100%; margin: 10px 0;
+    border-collapse: collapse;
+    font-size: 13px; background: #fff;
+    border-radius: 7px; overflow: hidden;
+  }
+  .data-table th, .data-table td {
+    padding: 8px 12px; text-align: center;
+    border: 1px solid var(--border);
+  }
+  .data-table th {
+    background: var(--navy); color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 1px;
+  }
+  .data-table td:first-child { text-align: left; font-weight: 500; }
+
+  /* Question blocks (reused from main hub) */
+  .question-block {
+    border: 1.5px solid var(--border); border-radius: 10px;
+    margin: 14px 0; overflow: hidden; background: #fff;
+  }
+  .qb-header {
+    background: var(--navy); color: #fff;
+    padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+  }
+  .qb-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 1.5px; font-weight: 500;
+  }
+  .qb-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 1.5px;
+    color: var(--gold-lt); text-transform: uppercase;
+  }
+  .qb-body { padding: 16px 18px; }
+  .qb-stem {
+    font-size: 14px; color: var(--ink); line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .qb-choices { list-style: none; padding: 0; }
+  .qb-choices li {
+    padding: 8px 12px 8px 36px; margin-bottom: 6px;
+    border: 1px solid var(--border); border-radius: 6px;
+    font-size: 13.5px; line-height: 1.5;
+    position: relative; cursor: pointer; transition: all 0.15s;
+    background: #fff;
+  }
+  .qb-choices li:hover { background: var(--paper); }
+  .qb-choices li::before {
+    content: attr(data-letter);
+    position: absolute; left: 10px; top: 8px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--border); color: var(--navy);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qb-choices li.selected {
+    background: var(--gold-lt); border-color: var(--gold);
+  }
+  .qb-choices li.selected::before {
+    background: var(--gold); color: #fff;
+  }
+  .qb-choices li.correct-reveal {
+    background: #E8F5EC; border-color: var(--success);
+  }
+  .qb-choices li.correct-reveal::before {
+    background: var(--success); color: #fff; content: "✓";
+  }
+  .qb-choices li.wrong-reveal {
+    background: #FDEEE9; border-color: var(--coral);
+    opacity: 0.7;
+  }
+  .qb-reveal {
+    display: none; margin-top: 12px;
+    padding: 12px 14px; border-radius: 7px;
+    background: #F3F9EF; border-left: 3px solid var(--sage);
+    font-size: 13px; color: #2A3545; line-height: 1.6;
+  }
+  .qb-reveal.shown { display: block; }
+  .qb-reveal strong { color: var(--sage); }
+
+  .reveal-btn {
+    display: inline-block; background: var(--navy); color: #fff;
+    padding: 7px 14px; border-radius: 5px; border: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 1px; font-weight: 600;
+    text-transform: uppercase; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .reveal-btn:hover { background: var(--navy-dk); }
+  .reveal-btn.revealed {
+    background: var(--border); color: var(--muted); cursor: default;
+  }
+
+  /* ═══════════════ GRAPH DRILL ═══════════════ */
+  .graph-progress {
+    display: flex; gap: 6px; margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .graph-dot {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--muted); font-weight: 600;
+    background: #fff;
+  }
+  .graph-dot.active {
+    background: var(--sage); color: #fff; border-color: var(--sage);
+  }
+  .graph-dot.done {
+    background: var(--success); color: #fff; border-color: var(--success);
+  }
+
+  .graph-card {
+    background: #fff; border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 20px 22px;
+    margin-bottom: 20px;
+  }
+  .graph-card-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 20px; font-style: italic; color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .graph-viz {
+    background: #F8F9FA; border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px;
+    margin: 12px 0; min-height: 200px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .graph-q {
+    margin: 14px 0;
+    background: var(--paper);
+    border-left: 3px solid var(--sage);
+    padding: 10px 14px; border-radius: 0 6px 6px 0;
+  }
+  .graph-q-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 1.5px; color: var(--sage);
+    text-transform: uppercase; font-weight: 600; margin-bottom: 4px;
+  }
+  .graph-q-stem {
+    font-size: 13.5px; color: var(--ink); line-height: 1.55;
+    margin-bottom: 8px;
+  }
+  .graph-answers {
+    display: grid; gap: 6px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+  .graph-ans-btn {
+    padding: 8px 12px; border: 1.5px solid var(--border);
+    background: #fff; border-radius: 6px; cursor: pointer;
+    font-family: 'Outfit', sans-serif; font-size: 13px;
+    text-align: left; transition: all 0.15s; line-height: 1.4;
+  }
+  .graph-ans-btn:hover { border-color: var(--sage); }
+  .graph-ans-btn.correct {
+    background: #E8F5EC; border-color: var(--success); color: var(--success);
+    font-weight: 600;
+  }
+  .graph-ans-btn.wrong {
+    background: #FDEEE9; border-color: var(--coral); color: var(--coral);
+  }
+  .graph-feedback {
+    display: none; margin-top: 8px;
+    padding: 8px 12px; border-radius: 6px;
+    font-size: 12.5px; line-height: 1.5;
+  }
+  .graph-feedback.shown { display: block; }
+  .graph-feedback.correct {
+    background: #E8F5EC; color: #1F5D2C;
+  }
+  .graph-feedback.wrong {
+    background: #FDEEE9; color: #8B2A1F;
+  }
+
+  .graph-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 16px; padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .graph-nav-btn {
+    padding: 10px 20px; background: var(--sage); color: #fff;
+    border: none; border-radius: 6px; cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .graph-nav-btn:hover { background: #3D6A4A; }
+  .graph-nav-btn:disabled {
+    background: var(--border); color: var(--muted); cursor: not-allowed;
+  }
+  .graph-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .graph-score strong { color: var(--sage); font-size: 14px; }
+
+  /* ═══════════════ VOCAB FLASHCARDS ═══════════════ */
+  .vocab-filters {
+    display: flex; gap: 6px; margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .vocab-filter {
+    padding: 8px 14px; border-radius: 99px;
+    border: 1.5px solid var(--border); background: #fff;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 500;
+    cursor: pointer; transition: all 0.15s;
+    color: var(--muted);
+  }
+  .vocab-filter:hover { border-color: var(--purple); color: var(--purple); }
+  .vocab-filter.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+  .flashcard-wrap {
+    position: relative;
+    perspective: 1000px;
+    margin-bottom: 18px;
+  }
+  .flashcard {
+    width: 100%; min-height: 260px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    cursor: pointer;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .flashcard-face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden;
+    border-radius: 14px; padding: 32px 28px;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(15,36,73,0.1);
+  }
+  .flashcard-front {
+    background: #fff;
+    border: 2px solid var(--purple);
+  }
+  .flashcard-back {
+    background: var(--purple); color: #fff;
+    transform: rotateY(180deg);
+  }
+  .flashcard-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 12px;
+    color: var(--purple);
+  }
+  .flashcard-back .flashcard-label { color: var(--gold-lt); }
+  .flashcard-term {
+    font-family: 'Instrument Serif', serif;
+    font-size: 32px; font-weight: 400; font-style: italic;
+    color: var(--navy); line-height: 1.2; margin-bottom: 10px;
+  }
+  .flashcard-domain {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 1.5px;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .flashcard-def {
+    font-size: 17px; line-height: 1.5;
+    margin-bottom: 14px;
+    color: #fff;
+  }
+  .flashcard-example {
+    font-size: 13px; font-style: italic;
+    color: var(--gold-lt);
+    padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.2);
+    line-height: 1.5;
+  }
+  .flashcard-hint {
+    margin-top: 14px; font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--muted); letter-spacing: 1px;
+  }
+
+  .flashcard-controls {
+    display: flex; justify-content: space-between;
+    align-items: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .flashcard-btn {
+    padding: 10px 16px; background: #fff;
+    border: 1.5px solid var(--border); border-radius: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; color: var(--purple);
+    transition: all 0.15s;
+  }
+  .flashcard-btn:hover { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .flashcard-btn.primary {
+    background: var(--purple); color: #fff; border-color: var(--purple);
+  }
+  .flashcard-btn.primary:hover { background: #553C75; }
+  .flashcard-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--muted); letter-spacing: 1px;
+  }
+  .flashcard-counter strong { color: var(--purple); font-size: 16px; }
+
+  .mastery-tracker {
+    display: flex; gap: 8px; margin-top: 14px;
+    padding: 12px 14px; background: #F5EEFB;
+    border-radius: 8px; border: 1px solid #D9C7E8;
+  }
+  .mastery-btn {
+    flex: 1; padding: 8px; border: none; border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .mastery-btn.hard {
+    background: #FDEEE9; color: var(--coral);
+    border: 1px solid #F5C6BE;
+  }
+  .mastery-btn.medium {
+    background: #FFF4D6; color: #8B6A1E;
+    border: 1px solid #E8D08A;
+  }
+  .mastery-btn.easy {
+    background: #E8F5EC; color: var(--success);
+    border: 1px solid #AED5B8;
+  }
+  .mastery-btn:hover { transform: scale(1.03); }
+
+  /* Footer */
+  footer {
+    text-align: center; padding: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 1.5px;
+    color: var(--muted); text-transform: uppercase;
+    max-width: 960px; margin: 0 auto;
+  }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 28px; }
+    .activity-grid { grid-template-columns: 1fr; }
+    .flashcard-term { font-size: 26px; }
+    .flashcard-def { font-size: 15px; }
+    .graph-answers { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">MYP Biology · Extension Pack · DCI</span>
+    <h1>DC CAPE <em>Extension Pack</em></h1>
+    <p class="hero-sub">Extra test prep to do at home or during flex time. Four self-paced activities to sharpen the skills that score points on the DC CAPE Biology assessment.</p>
+  </div>
+</div>
+
+<!-- Tab navigation -->
+<div class="tabs-bar">
+  <div class="tabs-inner">
+    <div class="tab active" data-tab="home" onclick="switchTab('home')">
+      <span class="tab-icon">⌂</span> Home
+    </div>
+    <div class="tab" data-tab="cr" onclick="switchTab('cr')">
+      <span class="tab-icon">✍</span> CR Power Hour
+    </div>
+    <div class="tab" data-tab="cluster" onclick="switchTab('cluster')">
+      <span class="tab-icon">◎</span> More Clusters
+    </div>
+    <div class="tab" data-tab="graph" onclick="switchTab('graph')">
+      <span class="tab-icon">📈</span> Graph Drill
+    </div>
+    <div class="tab" data-tab="vocab" onclick="switchTab('vocab')">
+      <span class="tab-icon">◆</span> Flashcards
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ════════════════ HOME ════════════════ -->
+<div class="stage active" id="stage-home">
+  <div class="welcome">
+    <h2>Pick an activity.</h2>
+    <p>These are optional but powerful. Each targets a different skill you need for test day. Short on time? Start with CR Power Hour — that's where most students lose the most points. Progress saves automatically.</p>
+    <p><strong>How to use:</strong> Pick any activity. Work at your own pace. Come back whenever.</p>
+  </div>
+
+  <div class="activity-grid">
+    <div class="activity-card cr" onclick="switchTab('cr')">
+      <div class="card-icon">✍️</div>
+      <div class="card-title">CR Power Hour</div>
+      <div class="card-meta">4 prompts · ~45 min · highest value</div>
+      <div class="card-desc">Four constructed-response prompts (one per NGSS domain) with CER scaffolds. Write. Reveal the model. Self-score. Build the muscle that scores 3 points.</div>
+      <div class="card-status" id="status-cr">Not started</div>
+    </div>
+
+    <div class="activity-card cluster" onclick="switchTab('cluster')">
+      <div class="card-icon">◎</div>
+      <div class="card-title">More Clusters</div>
+      <div class="card-meta">3 full item sets · ~50 min</div>
+      <div class="card-desc">Three more complete cluster walkthroughs based on real NGSS released items. Additional reps in the exact 6-question format you'll see on the DC CAPE.</div>
+      <div class="card-status" id="status-cluster">Not started</div>
+    </div>
+
+    <div class="activity-card graph" onclick="switchTab('graph')">
+      <div class="card-icon">📈</div>
+      <div class="card-title">Graph Drill</div>
+      <div class="card-meta">10 graphs · ~20 min · speed focus</div>
+      <div class="card-desc">Quick-hit graph reading. Each screen shows one graph and 2–3 multiple choice questions. Build speed reading line graphs, bar charts, and scatter plots.</div>
+      <div class="card-status" id="status-graph">Not started</div>
+    </div>
+
+    <div class="activity-card vocab" onclick="switchTab('vocab')">
+      <div class="card-icon">◆</div>
+      <div class="card-title">Biology Flashcards</div>
+      <div class="card-meta">40+ terms · self-paced · review</div>
+      <div class="card-desc">Essential vocabulary across all 4 NGSS biology domains. Flip the card, rate your confidence, the cards you don't know come back more often.</div>
+      <div class="card-status" id="status-vocab">Not started</div>
+    </div>
+  </div>
+
+  <div class="callout key" style="margin-top: 20px;">
+    <div class="callout-label">💡 How these activities work together</div>
+    Each activity sharpens a different muscle. <strong>CR Power Hour</strong> builds your writing. <strong>More Clusters</strong> builds test pattern recognition. <strong>Graph Drill</strong> builds speed. <strong>Flashcards</strong> builds vocabulary. You don't need to do them all — but doing one of each makes you dramatically more prepared than doing lots of one type.
+  </div>
+</div>
+
+<!-- ════════════════ CR POWER HOUR ════════════════ -->
+<div class="stage" id="stage-cr">
+  <div class="activity-header cr">
+    <h2>CR Power Hour</h2>
+    <p>Four constructed-response prompts — one per NGSS biology domain. For each one: read the scenario, write your Claim, Evidence, and Reasoning in the boxes, THEN reveal the model response, THEN self-score. The whole point is the writing practice — don't skip it.</p>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-label">⚠️ Do the work first</div>
+    You only get better at CR by writing CR. Type your response in the boxes BEFORE you click "Reveal model response." If you peek first, you've learned nothing.
+  </div>
+
+  <!-- CR #1 — Ecosystems -->
+  <div class="cr-prompt">
+    <div class="cr-header">
+      <div class="cr-num">1</div>
+      <div>
+        <div class="cr-domain">Ecosystems · 30–35% of test</div>
+        <div class="cr-title-text">Dead Zones in the Gulf</div>
+      </div>
+    </div>
+    <div class="cr-body">
+      <div class="cr-scenario">
+        Every summer, a large area of the Gulf of Mexico near the mouth of the Mississippi River becomes a <strong>"dead zone"</strong> — an area with oxygen levels so low that fish, shrimp, and other marine animals cannot survive. Scientists believe this is caused by runoff from farmland upstream, which carries fertilizer (high in nitrogen and phosphorus) into the river and eventually into the Gulf.
+      </div>
+
+      <div class="cr-data-point">
+        <strong>Figure A (data):</strong> When fertilizer enters the Gulf, algae populations explode. Algae blooms cover the surface. When the algae die, they sink and decompose. Decomposing bacteria consume oxygen in the water. As bacterial respiration increases, dissolved oxygen drops to near zero.
+      </div>
+
+      <div class="cr-data-point">
+        <strong>Figure B (trend):</strong> The size of the dead zone has grown over 30 years, from ~3,000 square miles in 1995 to over 8,000 square miles in 2023. Agricultural fertilizer use upstream has increased by ~40% in that time.
+      </div>
+
+      <div class="cr-task">
+        <div class="cr-task-label">Your 3-part task</div>
+        <ol class="cr-bullets">
+          <li><strong>Explain</strong> how fertilizer runoff from farmland leads to low oxygen levels in the Gulf. Use the specific causal chain from the data.</li>
+          <li><strong>Predict</strong> what would happen to fish populations in the dead zone area, and <strong>explain</strong> how this disruption affects the flow of energy and matter through the Gulf food web.</li>
+          <li><strong>Evaluate</strong> whether the evidence supports a cause-and-effect relationship between agricultural fertilizer use and the growing dead zone.</li>
+        </ol>
+      </div>
+
+      <div class="cer-scaffold">
+        <div class="cer-box c">
+          <div class="cer-box-label">CLAIM — Bullet 1</div>
+          <div class="cer-box-hint">State HOW fertilizer runoff causes low oxygen, in one clear sentence.</div>
+          <textarea class="cer-textarea" data-save="cr1-c1" placeholder="Type your claim here..."></textarea>
+        </div>
+        <div class="cer-box e">
+          <div class="cer-box-label">EVIDENCE + REASONING — Bullet 1</div>
+          <div class="cer-box-hint">Walk through the causal chain: fertilizer → ? → ? → low oxygen. Use specific terms.</div>
+          <textarea class="cer-textarea" data-save="cr1-e1" placeholder="Type the causal chain..."></textarea>
+        </div>
+        <div class="cer-box c">
+          <div class="cer-box-label">Bullet 2 — Prediction + ecosystem effects</div>
+          <textarea class="cer-textarea" data-save="cr1-b2" placeholder="What happens to fish populations? How does this disrupt energy and matter flow?"></textarea>
+        </div>
+        <div class="cer-box r">
+          <div class="cer-box-label">Bullet 3 — Evaluate cause and effect</div>
+          <div class="cer-box-hint">Does the evidence support causation, or could it be correlation? What would you look for?</div>
+          <textarea class="cer-textarea" data-save="cr1-b3" placeholder="Evaluate the claim..."></textarea>
+        </div>
+      </div>
+
+      <button class="reveal-model-btn" onclick="revealModel(this, 'cr1-model')">Reveal Model Response</button>
+      <div class="model-response" id="cr1-model">
+        <div class="model-response-label">Model 3-point response</div>
+        <div class="model-bullet"><strong>Bullet 1:</strong> Fertilizer runoff contains excess nitrogen and phosphorus, which act as nutrients for algae in the Gulf. Figure A shows this triggers a massive algae bloom. When the algae die and sink, decomposing bacteria consume oxygen as they break down the algal biomass. As bacterial respiration increases dramatically, dissolved oxygen drops to levels too low for marine animals to survive.</div>
+        <div class="model-bullet"><strong>Bullet 2:</strong> Fish populations in the dead zone would collapse — either dying from oxygen deprivation or fleeing to other areas. This disruption breaks the energy flow of the food web: producers (algae) that normally support primary consumers are now rotting as biomass; fish (higher trophic levels) can no longer consume smaller organisms because they've left or died. Energy that would have flowed up the trophic pyramid is instead cycled back through decomposers, and matter (carbon, nitrogen) is stuck in a bacterial feedback loop rather than being distributed through the food web.</div>
+        <div class="model-bullet"><strong>Bullet 3:</strong> Figure B supports a cause-and-effect relationship because there's a consistent pattern: as fertilizer use increased ~40% over 30 years, the dead zone grew from 3,000 to 8,000 square miles. However, this is a correlation — to establish causation, scientists would need controlled studies showing reduced fertilizer runoff leads to smaller dead zones, or experiments isolating the effect of nutrient additions on oxygen levels. The mechanism is known (eutrophication), and the correlation is strong, but the causal claim is most reliable when the mechanism is combined with the observed pattern.</div>
+      </div>
+
+      <div class="self-score">
+        <strong>Self-score this CR (0–3 points):</strong>
+        <div class="score-buttons">
+          <button class="score-btn" onclick="selectScore(this, 'cr1')">0</button>
+          <button class="score-btn" onclick="selectScore(this, 'cr1')">1</button>
+          <button class="score-btn" onclick="selectScore(this, 'cr1')">2</button>
+          <button class="score-btn" onclick="selectScore(this, 'cr1')">3</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CR #2 — Molecules to Organisms -->
+  <div class="cr-prompt">
+    <div class="cr-header">
+      <div class="cr-num">2</div>
+      <div>
+        <div class="cr-domain">From Molecules to Organisms · 25–35% of test</div>
+        <div class="cr-title-text">The Cyanide Poisoning Case</div>
+      </div>
+    </div>
+    <div class="cr-body">
+      <div class="cr-scenario">
+        Cyanide is a poison that works by <strong>blocking a specific protein in the mitochondria</strong> called cytochrome c oxidase. This protein is essential for the final step of cellular respiration. When cyanide binds to this protein, cellular respiration stops almost immediately, and cells begin to die within minutes.
+      </div>
+
+      <div class="cr-data-point">
+        <strong>Figure A:</strong> Diagram showing cellular respiration: glucose (C₆H₁₂O₆) + oxygen (O₂) → carbon dioxide (CO₂) + water (H₂O) + ATP (energy). The process happens in mitochondria. Cytochrome c oxidase is the last enzyme in the electron transport chain, where most ATP is made.
+      </div>
+
+      <div class="cr-data-point">
+        <strong>Figure B:</strong> Patient symptom data: When cyanide is consumed, patients show rapid breathing, elevated heart rate, rising blood CO₂ levels. Blood oxygen levels stay HIGH (cells cannot use it). Within 15 minutes, tissues begin to fail — brain cells first.
+      </div>
+
+      <div class="cr-task">
+        <div class="cr-task-label">Your 3-part task</div>
+        <ol class="cr-bullets">
+          <li><strong>Explain</strong> why cells cannot survive without cellular respiration, using the role of ATP in the body.</li>
+          <li><strong>Analyze</strong> why brain cells fail first. Use what you know about matter and energy flow in organisms.</li>
+          <li><strong>Construct</strong> an explanation for why blood oxygen stays HIGH in cyanide victims, even though their cells are dying from lack of energy.</li>
+        </ol>
+      </div>
+
+      <div class="cer-scaffold">
+        <div class="cer-box c">
+          <div class="cer-box-label">Bullet 1 — ATP's role</div>
+          <div class="cer-box-hint">Why is ATP so important? What does it do in cells?</div>
+          <textarea class="cer-textarea" data-save="cr2-b1" placeholder="Explain the role of ATP..."></textarea>
+        </div>
+        <div class="cer-box e">
+          <div class="cer-box-label">Bullet 2 — Why brain cells fail first</div>
+          <div class="cer-box-hint">What's special about brain cells' energy needs?</div>
+          <textarea class="cer-textarea" data-save="cr2-b2" placeholder="Analyze why brain cells are affected first..."></textarea>
+        </div>
+        <div class="cer-box r">
+          <div class="cer-box-label">Bullet 3 — Why oxygen stays high</div>
+          <div class="cer-box-hint">If respiration is blocked, what happens to oxygen delivered to cells?</div>
+          <textarea class="cer-textarea" data-save="cr2-b3" placeholder="Explain the high blood oxygen..."></textarea>
+        </div>
+      </div>
+
+      <button class="reveal-model-btn" onclick="revealModel(this, 'cr2-model')">Reveal Model Response</button>
+      <div class="model-response" id="cr2-model">
+        <div class="model-response-label">Model 3-point response</div>
+        <div class="model-bullet"><strong>Bullet 1:</strong> ATP is the energy currency cells use to perform every life function — transporting molecules across membranes, contracting muscles, synthesizing proteins, maintaining ion gradients. Without cellular respiration (blocked by cyanide at cytochrome c oxidase), the cell can no longer produce ATP from glucose. Existing ATP is used up within seconds, and the cell loses the energy to maintain basic functions. Once energy-dependent processes fail, the cell dies.</div>
+        <div class="model-bullet"><strong>Bullet 2:</strong> Brain cells have the highest energy demand of any cells in the body — they consume about 20% of total body energy even though they're only 2% of body mass. They rely almost entirely on aerobic cellular respiration (they cannot function on anaerobic respiration for long). Because they use ATP at an extreme rate, they're the first to deplete their stores when ATP production stops. Other tissues (muscle, liver) can tolerate low energy longer because their demand is lower or they can temporarily use other energy pathways.</div>
+        <div class="model-bullet"><strong>Bullet 3:</strong> Blood oxygen stays high because the oxygen is being delivered to cells as normal — the problem isn't in the lungs or the blood. The problem is that cells cannot USE the oxygen. Cellular respiration is where oxygen is consumed (it's the final electron acceptor in the electron transport chain). When cyanide blocks cytochrome c oxidase, the electron chain halts, and oxygen is no longer being pulled into cells. So oxygen arrives in the blood but has nowhere to go — it stays in circulation, giving high blood oxygen readings while tissues starve for ATP.</div>
+      </div>
+
+      <div class="self-score">
+        <strong>Self-score this CR (0–3 points):</strong>
+        <div class="score-buttons">
+          <button class="score-btn" onclick="selectScore(this, 'cr2')">0</button>
+          <button class="score-btn" onclick="selectScore(this, 'cr2')">1</button>
+          <button class="score-btn" onclick="selectScore(this, 'cr2')">2</button>
+          <button class="score-btn" onclick="selectScore(this, 'cr2')">3</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CR #3 — Evolution -->
+  <div class="cr-prompt">
+    <div class="cr-header">
+      <div class="cr-num">3</div>
+      <div>
+        <div class="cr-domain">Biological Evolution · 20–30% of test</div>
+        <div class="cr-title-text">MRSA — Evolution You Can See</div>
+      </div>
+    </div>
+    <div class="cr-body">
+      <div class="cr-scenario">
+        <strong>MRSA</strong> (methicillin-resistant <em>Staphylococcus aureus</em>) is a type of bacteria that causes skin infections. Before the 1950s, regular antibiotics like penicillin cured almost all staph infections. Starting in the 1960s, doctors noticed penicillin was failing — so they switched to methicillin. By the 1990s, methicillin was also failing. Today, even newer antibiotics like vancomycin are showing resistance.
+      </div>
+
+      <div class="cr-data-point">
+        <strong>Figure A:</strong> Line graph showing the percentage of staph infections that are antibiotic-resistant. In 1960, about 2%. In 1985, about 35%. In 2020, over 60% of hospital-acquired staph is resistant to at least one major antibiotic class.
+      </div>
+
+      <div class="cr-data-point">
+        <strong>Figure B:</strong> Bacterial reproduction happens rapidly — one bacterial cell can divide every 20–30 minutes. In a single infection, trillions of bacteria can exist. Random mutations occur during DNA replication at a rate of ~1 per million base pairs.
+      </div>
+
+      <div class="cr-task">
+        <div class="cr-task-label">Your 3-part task</div>
+        <ol class="cr-bullets">
+          <li><strong>Explain</strong> how the use of antibiotics creates a selective pressure on bacterial populations, using the 4 requirements for natural selection.</li>
+          <li><strong>Predict</strong> what would happen if doctors completely stopped using a specific antibiotic for 20 years. Would resistance to that antibiotic disappear? Explain why or why not.</li>
+          <li><strong>Evaluate</strong> why bacteria evolve antibiotic resistance so much faster than most animal species evolve (like the Galapagos finches).</li>
+        </ol>
+      </div>
+
+      <div class="cer-scaffold">
+        <div class="cer-box c">
+          <div class="cer-box-label">Bullet 1 — Selective pressure via antibiotics</div>
+          <div class="cer-box-hint">The 4 requirements: variation, advantage, inheritance, differential reproduction.</div>
+          <textarea class="cer-textarea" data-save="cr3-b1" placeholder="Walk through the 4 requirements of natural selection applied to this case..."></textarea>
+        </div>
+        <div class="cer-box e">
+          <div class="cer-box-label">Bullet 2 — What happens if the antibiotic stops being used</div>
+          <textarea class="cer-textarea" data-save="cr3-b2" placeholder="Would resistance disappear? Why or why not?"></textarea>
+        </div>
+        <div class="cer-box r">
+          <div class="cer-box-label">Bullet 3 — Why bacteria evolve faster</div>
+          <div class="cer-box-hint">Think about generation time, population size, mutation rate.</div>
+          <textarea class="cer-textarea" data-save="cr3-b3" placeholder="Evaluate why bacteria evolve faster than animals..."></textarea>
+        </div>
+      </div>
+
+      <button class="reveal-model-btn" onclick="revealModel(this, 'cr3-model')">Reveal Model Response</button>
+      <div class="model-response" id="cr3-model">
+        <div class="model-response-label">Model 3-point response</div>
+        <div class="model-bullet"><strong>Bullet 1:</strong> Antibiotic use creates intense selective pressure by meeting all four requirements for natural selection. (1) <em>Variation:</em> In any large bacterial population, random mutations produce some individuals with slight resistance to the antibiotic. (2) <em>Advantage:</em> When the antibiotic is introduced, resistant bacteria survive while non-resistant ones die. (3) <em>Inheritance:</em> The resistance trait is genetic — surviving bacteria pass their resistance genes to their offspring through cell division. (4) <em>Differential reproduction:</em> Resistant bacteria reproduce freely in the drug-filled environment while non-resistant ones don't reproduce at all. Over many generations, the population shifts toward being mostly resistant.</div>
+        <div class="model-bullet"><strong>Bullet 2:</strong> Resistance would likely decrease over time but not disappear completely. Without the antibiotic as a selective pressure, resistant bacteria lose their survival advantage — and resistance genes often come with a metabolic cost, making resistant bacteria slightly LESS fit in a drug-free environment. So non-resistant bacteria would slowly outcompete them. However, resistance genes can persist at low frequency indefinitely because they're carried on plasmids that bacteria share with each other. They also persist in environmental reservoirs. So the next time the antibiotic is introduced, resistance can re-emerge quickly.</div>
+        <div class="model-bullet"><strong>Bullet 3:</strong> Bacteria evolve dramatically faster than animals for three key reasons. First, generation time: bacteria reproduce every 20–30 minutes, while finches reproduce once per year or less. Second, population size: a single infection has trillions of bacteria, creating massive genetic variation; a finch population might have hundreds. Third, mutation rate × reproduction rate: even at ~1 mutation per million base pairs, the sheer number of bacterial divisions guarantees that many individuals carry novel mutations. Bacteria also share genes horizontally through plasmids (not just parent-to-offspring), which speeds the spread of advantageous traits. Finches can only pass genes vertically to offspring, making evolution slower by orders of magnitude.</div>
+      </div>
+
+      <div class="self-score">
+        <strong>Self-score this CR (0–3 points):</strong>
+        <div class="score-buttons">
+          <button class="score-btn" onclick="selectScore(this, 'cr3')">0</button>
+          <button class="score-btn" onclick="selectScore(this, 'cr3')">1</button>
+          <button class="score-btn" onclick="selectScore(this, 'cr3')">2</button>
+          <button class="score-btn" onclick="selectScore(this, 'cr3')">3</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CR #4 — Heredity -->
+  <div class="cr-prompt">
+    <div class="cr-header">
+      <div class="cr-num">4</div>
+      <div>
+        <div class="cr-domain">Heredity · 10–15% of test</div>
+        <div class="cr-title-text">Sickle Cell & the Malaria Paradox</div>
+      </div>
+    </div>
+    <div class="cr-body">
+      <div class="cr-scenario">
+        <strong>Sickle cell disease</strong> is caused by a single point mutation in the gene for hemoglobin, the protein that carries oxygen in red blood cells. People with TWO copies of the mutation (homozygous, SS) have severe disease — their red blood cells form sickle shapes and cause blood clots, pain crises, and early death without treatment. People with ONE copy (heterozygous, Ss) are generally healthy carriers.
+      </div>
+
+      <div class="cr-data-point">
+        <strong>Figure A:</strong> Map showing sickle cell allele frequency globally. The highest rates (10–40% of population carries the allele) occur in sub-Saharan Africa, parts of India, and the Mediterranean. These same regions historically have high rates of malaria.
+      </div>
+
+      <div class="cr-data-point">
+        <strong>Figure B:</strong> Data showing that heterozygous carriers (Ss) are significantly MORE resistant to malaria infection than people without the allele (SS healthy). Homozygous (ss) often die from sickle cell before reproductive age in areas without treatment.
+      </div>
+
+      <div class="cr-task">
+        <div class="cr-task-label">Your 3-part task</div>
+        <ol class="cr-bullets">
+          <li><strong>Explain</strong> how a single point mutation in DNA can cause such a dramatic change in red blood cell function.</li>
+          <li><strong>Construct</strong> a Punnett square for two heterozygous carriers (Ss × Ss). Describe the genotypes and phenotypes of the expected offspring in terms of both sickle cell and malaria resistance.</li>
+          <li><strong>Evaluate</strong> this paradox: a mutation that causes a deadly disease has been <em>maintained</em> at high frequency in certain populations for thousands of years. Use your Punnett square results and the regional data to explain WHY.</li>
+        </ol>
+      </div>
+
+      <div class="cer-scaffold">
+        <div class="cer-box c">
+          <div class="cer-box-label">Bullet 1 — How one mutation changes everything</div>
+          <div class="cer-box-hint">Trace: DNA change → mRNA → amino acid → protein → cell function.</div>
+          <textarea class="cer-textarea" data-save="cr4-b1" placeholder="Explain the cascade from DNA to cell..."></textarea>
+        </div>
+        <div class="cer-box e">
+          <div class="cer-box-label">Bullet 2 — Ss × Ss Punnett square analysis</div>
+          <div class="cer-box-hint">Draw it (or describe it): what are the 4 genotype outcomes and their phenotypes?</div>
+          <textarea class="cer-textarea" data-save="cr4-b2" placeholder="Describe the Punnett square and all 4 outcomes..."></textarea>
+        </div>
+        <div class="cer-box r">
+          <div class="cer-box-label">Bullet 3 — Resolve the paradox</div>
+          <div class="cer-box-hint">Why does this "bad" mutation persist? Think about heterozygote advantage.</div>
+          <textarea class="cer-textarea" data-save="cr4-b3" placeholder="Explain why the allele is maintained..."></textarea>
+        </div>
+      </div>
+
+      <button class="reveal-model-btn" onclick="revealModel(this, 'cr4-model')">Reveal Model Response</button>
+      <div class="model-response" id="cr4-model">
+        <div class="model-response-label">Model 3-point response</div>
+        <div class="model-bullet"><strong>Bullet 1:</strong> A point mutation changes a single DNA base (A→T in this case), which changes the mRNA codon during transcription, which changes ONE amino acid in the hemoglobin protein during translation. Even though only 1 amino acid out of ~147 is different, that amino acid is in a critical part of the protein. The mutant hemoglobin molecules clump together under low-oxygen conditions, forcing the entire red blood cell to fold into a rigid sickle shape. Sickle cells can't move easily through capillaries, causing blockages, and they break down faster than normal cells (hemolysis). This is the principle that <em>structure determines function</em> — a tiny sequence change dramatically alters the protein's 3D shape and everything downstream.</div>
+        <div class="model-bullet"><strong>Bullet 2:</strong> Cross Ss × Ss: the offspring genotypes are 1 SS : 2 Ss : 1 ss, or 25%:50%:25%. Phenotypes: 1/4 of offspring (SS) have no mutant allele — healthy but fully susceptible to malaria. 1/2 of offspring (Ss) are heterozygous carriers — healthy AND resistant to malaria. 1/4 of offspring (ss) have sickle cell disease — likely to die young in regions without modern treatment.</div>
+        <div class="model-bullet"><strong>Bullet 3:</strong> The paradox is resolved by <em>heterozygote advantage</em>. In regions with heavy malaria (sub-Saharan Africa, India, Mediterranean), being a carrier (Ss) gives a significant survival advantage — Figure B shows they're much more resistant to malaria than SS individuals. Even though ss individuals die, the Ss individuals survive malaria AND reproduce, passing on the allele. The allele persists because the heterozygous state is MORE fit than either homozygous state in malaria-prone areas. In regions without malaria (Europe, Asia), the allele has no advantage and is rare. This is a classic example of how environmental context determines whether a mutation is "good" or "bad" — and why natural selection can maintain harmful alleles when heterozygotes have an edge.</div>
+      </div>
+
+      <div class="self-score">
+        <strong>Self-score this CR (0–3 points):</strong>
+        <div class="score-buttons">
+          <button class="score-btn" onclick="selectScore(this, 'cr4')">0</button>
+          <button class="score-btn" onclick="selectScore(this, 'cr4')">1</button>
+          <button class="score-btn" onclick="selectScore(this, 'cr4')">2</button>
+          <button class="score-btn" onclick="selectScore(this, 'cr4')">3</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip" style="margin-top: 20px;">
+    <div class="callout-label">🎯 After all 4</div>
+    Look at your self-scores. Any CR below a 2? That's where to focus review. Ask Mr. Patel about that domain specifically when he's back.
+  </div>
+</div>
+
+<!-- ════════════════ CLUSTER PRACTICE ════════════════ -->
+<div class="stage" id="stage-cluster">
+  <div class="activity-header cluster">
+    <h2>More Clusters</h2>
+    <p>Three additional 6-question cluster walkthroughs. Same pattern as the Finches and Redwoods — Q1 easy → Q6 is the big CR. Pick any set to start.</p>
+  </div>
+
+  <div class="cluster-nav">
+    <div class="cluster-pill active" onclick="switchCluster('salmon')">Salmon in Alaska</div>
+    <div class="cluster-pill" onclick="switchCluster('forest')">Forest Fire Recovery</div>
+    <div class="cluster-pill" onclick="switchCluster('bees')">Bees & Pheromones</div>
+  </div>
+
+  <!-- Cluster: Salmon -->
+  <div class="cluster-set active" id="cluster-salmon">
+    <div class="cluster-stimulus">
+      <div class="cluster-stimulus-meta">Life Sciences · Matter & Energy in Organisms</div>
+      <div class="cluster-stimulus-title">Salmon Migration and Growth</div>
+      <p>Alaskan salmon are born in freshwater streams, migrate to the ocean to grow, and return to the same stream to spawn. During their ocean phase, they undergo rapid growth. Scientists tracked what different salmon species eat during their first year.</p>
+
+      <div class="figure">
+        <strong>Figure 1 — Diet composition (first-year salmon):</strong>
+        <table class="data-table">
+          <tr><th>Species</th><th>Zooplankton</th><th>Small fish</th><th>Krill</th><th>Avg. body mass</th></tr>
+          <tr><td>Pink salmon</td><td>85%</td><td>5%</td><td>10%</td><td>40 g</td></tr>
+          <tr><td>Chum salmon</td><td>30%</td><td>15%</td><td>55%</td><td>90 g</td></tr>
+          <tr><td>Coho salmon</td><td>10%</td><td>80%</td><td>10%</td><td>220 g</td></tr>
+        </table>
+      </div>
+
+      <div class="figure">
+        <strong>Figure 2:</strong> As salmon grow from ~5 g fry to 200+ g juveniles, their daily caloric intake increases approximately 6-fold. Their prey also gets larger — fry eat tiny zooplankton; juveniles eat small fish and krill.
+      </div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="question-block">
+      <div class="qb-header">
+        <span class="qb-num">Question 1</span>
+        <span class="qb-meta">PLD 2 · 1 point</span>
+      </div>
+      <div class="qb-body">
+        <div class="qb-stem">Based on Figure 1, which species is the largest predator among the three?</div>
+        <ul class="qb-choices" data-answer="C">
+          <li data-letter="A" onclick="pickChoice(this)">Pink salmon, because it eats the smallest prey</li>
+          <li data-letter="B" onclick="pickChoice(this)">Chum salmon, because it eats a balanced diet</li>
+          <li data-letter="C" onclick="pickChoice(this)">Coho salmon, because it eats mostly small fish and has the highest body mass</li>
+          <li data-letter="D" onclick="pickChoice(this)">All three species are the same size predator</li>
+        </ul>
+        <button class="reveal-btn" onclick="revealAnswer(this, 'rs1')">Check Answer</button>
+        <div class="qb-reveal" id="rs1">
+          <strong>Correct: C.</strong> Coho salmon's diet is 80% small fish and its body mass is 220g — both signal a higher-trophic-level predator. This is a pattern-reading question — the data directly answers it.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-block">
+      <div class="qb-header">
+        <span class="qb-num">Question 2</span>
+        <span class="qb-meta">PLD 3 · 1 point</span>
+      </div>
+      <div class="qb-body">
+        <div class="qb-stem">How does salmon growth illustrate the flow of matter and energy through an organism?</div>
+        <ul class="qb-choices" data-answer="B">
+          <li data-letter="A" onclick="pickChoice(this)">Salmon create matter from energy as they grow.</li>
+          <li data-letter="B" onclick="pickChoice(this)">Salmon consume prey, digest it, and use the atoms from food to build their own body tissues and generate ATP for growth.</li>
+          <li data-letter="C" onclick="pickChoice(this)">Salmon grow by absorbing nutrients from ocean water.</li>
+          <li data-letter="D" onclick="pickChoice(this)">Salmon growth requires energy but not matter from outside sources.</li>
+        </ul>
+        <button class="reveal-btn" onclick="revealAnswer(this, 'rs2')">Check Answer</button>
+        <div class="qb-reveal" id="rs2">
+          <strong>Correct: B.</strong> Matter (atoms in prey) moves INTO salmon → broken down → rebuilt into salmon tissue. Energy stored in prey chemical bonds is released as ATP for movement, growth, and life functions. Matter can't be created from energy (A is wrong). Salmon don't absorb nutrients through skin (C is wrong). Growth requires both matter AND energy input (D is wrong).
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-block">
+      <div class="qb-header">
+        <span class="qb-num">Question 3</span>
+        <span class="qb-meta">PLD 3 · 2 points · Multi-select</span>
+      </div>
+      <div class="qb-body">
+        <div class="qb-stem">Which THREE processes occur when a salmon digests and uses its prey?</div>
+        <ul class="qb-choices" data-answer="multi-salmon3">
+          <li data-letter="A" onclick="pickChoice(this, true)">Large food molecules are broken down into smaller monomers (amino acids, sugars).</li>
+          <li data-letter="B" onclick="pickChoice(this, true)">Energy is created from nothing during digestion.</li>
+          <li data-letter="C" onclick="pickChoice(this, true)">Monomers are used as building blocks for new salmon proteins and tissues.</li>
+          <li data-letter="D" onclick="pickChoice(this, true)">Glucose from food enters cellular respiration to produce ATP.</li>
+          <li data-letter="E" onclick="pickChoice(this, true)">Salmon convert prey matter directly into water without chemical reactions.</li>
+        </ul>
+        <button class="reveal-btn" onclick="revealAnswer(this, 'rs3')">Check Answer</button>
+        <div class="qb-reveal" id="rs3">
+          <strong>Correct: A, C, D.</strong> Digestion breaks down large molecules (A). Those monomers build new tissues (C). Some glucose goes to cellular respiration to make ATP (D). B is wrong — energy isn't created, it's transferred. E is wrong — matter isn't converted to just water; complex chemistry happens.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-block">
+      <div class="qb-header">
+        <span class="qb-num">Question 4</span>
+        <span class="qb-meta">PLD 3 · 2 points</span>
+      </div>
+      <div class="qb-body">
+        <div class="qb-stem">A student claims: "As salmon grow larger, they must eat prey that is larger and more energy-dense." Based on Figures 1 and 2, determine whether this claim is <strong>supported</strong> or <strong>not supported</strong>.</div>
+        <button class="reveal-btn" onclick="revealAnswer(this, 'rs4')">Check Answer</button>
+        <div class="qb-reveal" id="rs4">
+          <strong>Supported.</strong> Figure 1 shows coho (largest, 220g) eats mostly small fish (larger prey, more energy-dense than zooplankton). Pink (smallest, 40g) eats mostly zooplankton (tiny prey). Figure 2 states that as salmon grow from fry to juvenile, prey size increases. Both pieces of evidence align with the student's claim. Larger bodies need more total energy, and larger prey delivers more calories per capture.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-block">
+      <div class="qb-header">
+        <span class="qb-num">Question 5</span>
+        <span class="qb-meta">PLD 3 · 1 point</span>
+      </div>
+      <div class="qb-body">
+        <div class="qb-stem">If krill populations collapsed in Alaska, which salmon species would be affected FIRST and MOST?</div>
+        <ul class="qb-choices" data-answer="B">
+          <li data-letter="A" onclick="pickChoice(this)">Pink salmon, because it eats the smallest prey</li>
+          <li data-letter="B" onclick="pickChoice(this)">Chum salmon, because its diet is 55% krill</li>
+          <li data-letter="C" onclick="pickChoice(this)">Coho salmon, because it is the largest</li>
+          <li data-letter="D" onclick="pickChoice(this)">All three would be equally affected</li>
+        </ul>
+        <button class="reveal-btn" onclick="revealAnswer(this, 'rs5')">Check Answer</button>
+        <div class="qb-reveal" id="rs5">
+          <strong>Correct: B.</strong> Species most dependent on krill are most vulnerable. Chum (55% krill) > Coho/Pink (10% krill each). A species' ecological vulnerability is proportional to how much of its diet comes from that resource.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q6 CR -->
+    <div class="question-block">
+      <div class="qb-header">
+        <span class="qb-num">Question 6 — CR</span>
+        <span class="qb-meta">PLD 4 · 3 points · Constructed Response</span>
+      </div>
+      <div class="qb-body">
+        <div class="qb-stem">
+          Rising ocean temperatures from climate change are shifting plankton populations northward. Alaskan salmon rely heavily on plankton during their early life stages.
+          <br><br>
+          <strong>Use the data to complete these tasks:</strong>
+          <ul style="margin:10px 0;">
+            <li>Predict how declining zooplankton and krill populations would affect each of the three salmon species. Support each prediction with Figure 1 data.</li>
+            <li>Explain how the loss of salmon would disrupt the flow of matter and energy through the Alaskan food web (remember salmon are both predators AND prey for bears, eagles, orcas).</li>
+            <li>Evaluate whether this ecosystem disruption represents a cause-and-effect relationship between climate change and salmon decline. What evidence would strengthen or weaken this causal claim?</li>
+          </ul>
+        </div>
+        <button class="reveal-btn" onclick="revealAnswer(this, 'rs6')">Reveal Model Response</button>
+        <div class="qb-reveal" id="rs6">
+          <strong>Model 3-point response:</strong>
+          <br><br>
+          <strong>Bullet 1:</strong> Pink salmon would be hit hardest initially (85% zooplankton diet — losing their primary food source). Chum would be severely affected (55% krill diet). Coho would be least affected (only 10% zooplankton, 10% krill; 80% small fish). However, if zooplankton/krill collapse, small fish populations would also crash since many small fish eat zooplankton — so Coho would eventually suffer too.
+          <br><br>
+          <strong>Bullet 2:</strong> Losing salmon disrupts both directions of the food web. Upward: predators (bears, eagles, orcas) lose a major food source, forcing them to eat less, lose weight, or migrate — cascading impacts on their populations. Downward: salmon carcasses normally deliver massive amounts of ocean-derived nitrogen to forests when they die after spawning; without them, forest productivity decreases. Laterally: other plankton eaters briefly benefit from less competition, but the overall energy flow through the system is reduced because a major trophic link is removed.
+          <br><br>
+          <strong>Bullet 3:</strong> The evidence suggests a causal chain: warming oceans → plankton migration → salmon decline. But this is correlational until controlled experiments or long-term observational studies isolate temperature as the variable. Strengthening evidence would include: data showing plankton shifts precede salmon declines temporally; experiments in mesocosm tanks where temperature is manipulated; areas that warmed more show faster salmon decline. Weakening evidence would include: salmon declining in areas that haven't warmed; other factors (overfishing, disease, stream pollution) that vary with salmon decline but not temperature.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cluster: Forest Fire -->
+  <div class="cluster-set" id="cluster-forest">
+    <div class="cluster-stimulus">
+      <div class="cluster-stimulus-meta">Ecosystems · Disturbance & Succession</div>
+      <div class="cluster-stimulus-title">Forest Fire Recovery in the Sierra Nevada</div>
+      <p>Wildfires are a natural part of many forest ecosystems. After a major fire in 2015 burned 30 square miles of Sierra Nevada forest, scientists tracked biodiversity recovery over 10 years.</p>
+
+      <div class="figure">
+        <strong>Figure 1 — Biodiversity over time:</strong>
+        <table class="data-table">
+          <tr><th>Years post-fire</th><th>Plant species</th><th>Bird species</th><th>Mammal species</th></tr>
+          <tr><td>0 (before fire)</td><td>42</td><td>35</td><td>18</td></tr>
+          <tr><td>1 year after</td><td>6</td><td>4</td><td>2</td></tr>
+          <tr><td>3 years after</td><td>23</td><td>15</td><td>9</td></tr>
+          <tr><td>7 years after</td><td>38</td><td>28</td><td>15</td></tr>
+          <tr><td>10 years after</td><td>40</td><td>32</td><td>17</td></tr>
+        </table>
+      </div>
+
+      <div class="figure">
+        <strong>Figure 2:</strong> In the burned area, the first plants to return (year 1–2) were fast-growing "pioneer" species — fireweed, grasses, and seedlings of fire-adapted pines like lodgepole pine (whose cones only open in extreme heat).
+      </div>
+
+      <div class="figure">
+        <strong>Figure 3:</strong> In a nearby area where forest managers PREVENTED fire for 80 years, biodiversity was actually LOWER than in similar areas with natural fire cycles — dense undergrowth choked out smaller species.
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="qb-header">
+        <span class="qb-num">Question 1</span>
+        <span class="qb-meta">PLD 2 · 1 point</span>
+      </div>
+      <div class="qb-body">
+        <div class="qb-stem">Based on Figure 1, which group recovered FASTEST (returned closest to pre-fire levels)?</div>
+        <ul class="qb-choices" data-answer="C">
+          <li data-letter="A" onclick="pickChoice(this)">Mammals, because they can move out of the fire zone</li>
+          <li data-letter="B" onclick="pickChoice(this)">Birds, because they can fly in from elsewhere</li>
+          <li data-letter="C" onclick="pickChoice(this)">Plants, because their populations returned to near pre-fire levels by year 10</li>
+          <li data-letter="D" onclick="pickChoice(this)">None recovered — biodiversity stayed low</li>
+        </ul>
+        <button class="reveal-btn" onclick="revealAnswer(this, 'rf1')">Check Answer</button>
+        <div class="qb-reveal" id="rf1">
+          <strong>Correct: C.</strong> Plants returned from 42 → 6 → 40 species over 10 years (95% recovery). Birds: 35 → 32 (91%). Mammals: 18 → 17 (94%). All returned substantially, but "fastest" in terms of raw absolute recovery from the lowest point matches plants. Check the numbers carefully.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="qb-header">
+        <span class="qb-num">Question 2</span>
+        <span class="qb-meta">PLD 3 · 2 points · Multi-select</span>
+      </div>
+      <div class="qb-body">
+        <div class="qb-stem">Which TWO statements about pioneer species are supported by Figure 2?</div>
+        <ul class="qb-choices" data-answer="multi-forest2">
+          <li data-letter="A" onclick="pickChoice(this, true)">Pioneer species have traits adapted to recover from disturbance.</li>
+          <li data-letter="B" onclick="pickChoice(this, true)">Pioneer species only survive in stable, undisturbed environments.</li>
+          <li data-letter="C" onclick="pickChoice(this, true)">Some pioneer species (like lodgepole pine) actually REQUIRE fire to reproduce.</li>
+          <li data-letter="D" onclick="pickChoice(this, true)">Pioneer species compete poorly against established mature forest species.</li>
+        </ul>
+        <button class="reveal-btn" onclick="revealAnswer(this, 'rf2')">Check Answer</button>
+        <div class="qb-reveal" id="rf2">
+          <strong>Correct: A, C.</strong> Pioneer species are defined by their fast growth and ability to thrive after disturbance (A). Lodgepole pine cones need extreme heat to open — this is a direct fire adaptation (C). B is wrong — pioneers THRIVE in disturbance. D might be true in later succession but isn't supported by THIS figure.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="qb-header">
+        <span class="qb-num">Question 3</span>
+        <span class="qb-meta">PLD 3 · 1 point</span>
+      </div>
+      <div class="qb-body">
+        <div class="qb-stem">Figure 3 shows that 80 years of fire suppression led to LOWER biodiversity than areas with natural fire. What does this suggest about fire's role in these ecosystems?</div>
+        <ul class="qb-choices" data-answer="D">
+          <li data-letter="A" onclick="pickChoice(this)">Fire is only destructive and should always be prevented.</li>
+          <li data-letter="B" onclick="pickChoice(this)">Biodiversity is unrelated to fire.</li>
+          <li data-letter="C" onclick="pickChoice(this)">Fire always kills more species than it helps.</li>
+          <li data-letter="D" onclick="pickChoice(this)">Periodic fire is part of the natural disturbance cycle that maintains biodiversity.</li>
+        </ul>
+        <button class="reveal-btn" onclick="revealAnswer(this, 'rf3')">Check Answer</button>
+        <div class="qb-reveal" id="rf3">
+          <strong>Correct: D.</strong> Natural fire prevents dense undergrowth from dominating, creates diverse microhabitats, and triggers reproduction in fire-adapted species. Fire suppression leads to monoculture-like states where a few species dominate. This is a common misconception to correct: "natural fire = bad" isn't supported by ecology.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="qb-header">
+        <span class="qb-num">Question 4</span>
+        <span class="qb-meta">PLD 3 · 2 points</span>
+      </div>
+      <div class="qb-body">
+        <div class="qb-stem">A student claims: "The recovery pattern in Figure 1 shows <em>secondary succession</em>." Evaluate whether this claim is supported.</div>
+        <ul class="qb-choices" data-answer="A">
+          <li data-letter="A" onclick="pickChoice(this)">Supported — secondary succession is when an existing ecosystem is disturbed but soil/seeds remain, allowing faster recovery than primary succession.</li>
+          <li data-letter="B" onclick="pickChoice(this)">Not supported — this would only be primary succession if starting from bare rock.</li>
+          <li data-letter="C" onclick="pickChoice(this)">Not supported — succession only happens underwater.</li>
+          <li data-letter="D" onclick="pickChoice(this)">Supported — but only if there's no soil left after fire.</li>
+        </ul>
+        <button class="reveal-btn" onclick="revealAnswer(this, 'rf4')">Check Answer</button>
+        <div class="qb-reveal" id="rf4">
+          <strong>Correct: A.</strong> Secondary succession is exactly this — disturbance that removes vegetation but leaves soil and dormant seeds, leading to recovery over decades. Primary succession starts from bare rock (like after a glacier retreats) and takes centuries. Fire-cleared forest = secondary succession.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="qb-header">
+        <span class="qb-num">Question 5</span>
+        <span class="qb-meta">PLD 3 · 1 point</span>
+      </div>
+      <div class="qb-body">
+        <div class="qb-stem">What would likely happen to biodiversity if climate change caused fires to become TOO FREQUENT (e.g., every 3–5 years)?</div>
+        <ul class="qb-choices" data-answer="B">
+          <li data-letter="A" onclick="pickChoice(this)">Biodiversity would continue to increase linearly.</li>
+          <li data-letter="B" onclick="pickChoice(this)">Biodiversity would decline because slower-growing species never reach maturity before the next fire.</li>
+          <li data-letter="C" onclick="pickChoice(this)">Biodiversity would remain stable regardless of fire frequency.</li>
+          <li data-letter="D" onclick="pickChoice(this)">Only pioneer species would benefit, with no downsides.</li>
+        </ul>
+        <button class="reveal-btn" onclick="revealAnswer(this, 'rf5')">Check Answer</button>
+        <div class="qb-reveal" id="rf5">
+          <strong>Correct: B.</strong> Figure 1 shows full plant recovery takes about 7–10 years. If fires happen every 3–5 years, mature forest species never establish. Only fast-growing pioneer species survive. This is the "too much of a good thing" problem — natural disturbance regimes have a rhythm, and breaking that rhythm disrupts the ecosystem.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="qb-header">
+        <span class="qb-num">Question 6 — CR</span>
+        <span class="qb-meta">PLD 4 · 3 points · Constructed Response</span>
+      </div>
+      <div class="qb-body">
+        <div class="qb-stem">
+          Climate change is making California fires more intense AND more frequent. Using the data from Figures 1–3:
+          <ul style="margin:10px 0;">
+            <li>Predict how the biodiversity recovery pattern would change if fires occurred every 4 years instead of every ~50 years.</li>
+            <li>Explain the cause-and-effect relationship between fire frequency and biodiversity, using the concept of ecological succession.</li>
+            <li>Evaluate: should forest managers allow all natural fires to burn, or suppress some? Use evidence from Figure 3 in your answer.</li>
+          </ul>
+        </div>
+        <button class="reveal-btn" onclick="revealAnswer(this, 'rf6')">Reveal Model Response</button>
+        <div class="qb-reveal" id="rf6">
+          <strong>Model response:</strong>
+          <br><br>
+          <strong>Bullet 1:</strong> With fires every 4 years, biodiversity would likely stabilize at a much lower level than shown in Figure 1. Pioneer species (fireweed, grasses, lodgepole pine) would dominate because only they can regrow that quickly. Slower-growing hardwood trees and understory plants would never reach reproductive maturity. Mammal species with longer life cycles (bears, deer, medium carnivores) would decline since their habitat would be perpetually young forest.
+          <br><br>
+          <strong>Bullet 2:</strong> The relationship is a cause-and-effect: fire frequency directly determines which species can complete their life cycles. Natural ~50-year cycles allow full secondary succession — pioneer species colonize, mature forests develop, complex communities form, and biodiversity peaks. Too-frequent fire (every 4 years) keeps ecosystems stuck in the early pioneer stage, preventing succession from proceeding. This is why disturbance regime (frequency and intensity) is one of the most important determinants of ecosystem composition.
+          <br><br>
+          <strong>Bullet 3:</strong> The evidence suggests a middle path. Figure 3 shows 80 years of fire suppression HARMED biodiversity — so total suppression is wrong. But unrestricted fire in an era of climate-intensified fire behavior would also reduce biodiversity. Managers should aim to mimic the NATURAL disturbance cycle: allow some fires, conduct prescribed burns to reduce fuel loads, but suppress fires that would burn too frequently or too hot due to climate change. The goal is to preserve the rhythm of disturbance that supported biodiversity historically.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cluster: Bees -->
+  <div class="cluster-set" id="cluster-bees">
+    <div class="cluster-stimulus">
+      <div class="cluster-stimulus-meta">Molecules to Organisms · DNA & Proteins</div>
+      <div class="cluster-stimulus-title">Honeybee Pheromone Communication</div>
+      <p>Honeybees communicate using chemical signals called <strong>pheromones</strong> — molecules released by one bee and detected by others. Different pheromones trigger different behaviors: alarm, food-finding, queen recognition, swarming.</p>
+
+      <div class="figure">
+        <strong>Figure 1:</strong> Bees detect pheromones using specialized receptor proteins on their antennae. Each pheromone has its own specific receptor. When a pheromone molecule binds to its matching receptor, the shape of the receptor changes, triggering an electrical signal to the bee's brain.
+      </div>
+
+      <div class="figure">
+        <strong>Figure 2:</strong> Scientists studied bee DNA and found that each pheromone receptor is encoded by a separate gene. Bees have at least 170 different "odorant receptor" genes — more than most other insects.
+      </div>
+
+      <div class="figure">
+        <strong>Figure 3:</strong> Worker bees, drones, and queens all have the same DNA, but they express different genes. Workers express more alarm and foraging receptors. Queens express fewer receptor genes but produce more queen mandibular pheromone.
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="qb-header">
+        <span class="qb-num">Question 1</span>
+        <span class="qb-meta">PLD 2 · 1 point</span>
+      </div>
+      <div class="qb-body">
+        <div class="qb-stem">Based on Figure 1, what causes a bee to perceive a specific pheromone?</div>
+        <ul class="qb-choices" data-answer="C">
+          <li data-letter="A" onclick="pickChoice(this)">The bee smells it through its wings.</li>
+          <li data-letter="B" onclick="pickChoice(this)">All bee proteins respond to all pheromones equally.</li>
+          <li data-letter="C" onclick="pickChoice(this)">The pheromone binds to a specific receptor protein on the antennae, changing its shape.</li>
+          <li data-letter="D" onclick="pickChoice(this)">Pheromones enter the bee's bloodstream directly.</li>
+        </ul>
+        <button class="reveal-btn" onclick="revealAnswer(this, 'rb1')">Check Answer</button>
+        <div class="qb-reveal" id="rb1">
+          <strong>Correct: C.</strong> Figure 1 explicitly describes this mechanism: specific pheromone + specific receptor = shape change = signal to brain. This is the "lock and key" principle of molecular biology.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="qb-header">
+        <span class="qb-num">Question 2</span>
+        <span class="qb-meta">PLD 2 · 1 point</span>
+      </div>
+      <div class="qb-body">
+        <div class="qb-stem">Select TWO statements that correctly describe bee DNA and receptors.</div>
+        <ul class="qb-choices" data-answer="multi-bees2">
+          <li data-letter="A" onclick="pickChoice(this, true)">Bee DNA contains over 170 different receptor genes.</li>
+          <li data-letter="B" onclick="pickChoice(this, true)">A single bee expresses all 170+ receptors at once.</li>
+          <li data-letter="C" onclick="pickChoice(this, true)">A single receptor gene codes for one specific receptor protein.</li>
+          <li data-letter="D" onclick="pickChoice(this, true)">Receptor proteins are made from pheromones.</li>
+        </ul>
+        <button class="reveal-btn" onclick="revealAnswer(this, 'rb2')">Check Answer</button>
+        <div class="qb-reveal" id="rb2">
+          <strong>Correct: A, C.</strong> Figure 2 confirms 170+ receptor genes. The central dogma: one gene → one protein (the "one gene → one receptor" pattern). B is wrong — workers vs. queens express different subsets. D confuses the receptor (protein, made from DNA) with the pheromone (signal molecule).
+        </div>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="qb-header">
+        <span class="qb-num">Question 3</span>
+        <span class="qb-meta">PLD 3 · 1 point</span>
+      </div>
+      <div class="qb-body">
+        <div class="qb-stem">How can workers, drones, and queens have the SAME DNA but different receptor proteins?</div>
+        <ul class="qb-choices" data-answer="B">
+          <li data-letter="A" onclick="pickChoice(this)">They actually have different DNA — the figure is wrong.</li>
+          <li data-letter="B" onclick="pickChoice(this)">They express different genes — turning some "on" and others "off" in different cells.</li>
+          <li data-letter="C" onclick="pickChoice(this)">Proteins can transform into different proteins without DNA involvement.</li>
+          <li data-letter="D" onclick="pickChoice(this)">Environmental temperature changes their DNA.</li>
+        </ul>
+        <button class="reveal-btn" onclick="revealAnswer(this, 'rb3')">Check Answer</button>
+        <div class="qb-reveal" id="rb3">
+          <strong>Correct: B.</strong> This is the key concept of <em>differential gene expression</em> — same DNA, different genes expressed in different cells/organisms at different times. It's why your liver cells and brain cells look different despite having identical DNA. Castes of bees work the same way.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="qb-header">
+        <span class="qb-num">Question 4</span>
+        <span class="qb-meta">PLD 3 · 2 points</span>
+      </div>
+      <div class="qb-body">
+        <div class="qb-stem">If a random mutation occurred in a bee's alarm pheromone receptor gene, what are TWO possible consequences?</div>
+        <ul class="qb-choices" data-answer="multi-bees4">
+          <li data-letter="A" onclick="pickChoice(this, true)">The receptor protein's shape might change, affecting pheromone binding.</li>
+          <li data-letter="B" onclick="pickChoice(this, true)">The bee might not detect alarm signals properly.</li>
+          <li data-letter="C" onclick="pickChoice(this, true)">The mutation always improves the bee's survival.</li>
+          <li data-letter="D" onclick="pickChoice(this, true)">The mutation changes the bee's entire DNA.</li>
+        </ul>
+        <button class="reveal-btn" onclick="revealAnswer(this, 'rb4')">Check Answer</button>
+        <div class="qb-reveal" id="rb4">
+          <strong>Correct: A, B.</strong> Mutations in a gene change the amino acid sequence of the protein → changes protein shape → affects function. If alarm receptor is altered, alarm detection is impaired. C is wrong — mutations are random and usually neutral or harmful; improvement is rare. D is wrong — a mutation in one gene doesn't change "entire DNA."
+        </div>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="qb-header">
+        <span class="qb-num">Question 5</span>
+        <span class="qb-meta">PLD 3 · 1 point</span>
+      </div>
+      <div class="qb-body">
+        <div class="qb-stem">Scientists find a new species of solitary bee (doesn't live in colonies) with only 70 odorant receptor genes. What best explains this difference from honeybees?</div>
+        <ul class="qb-choices" data-answer="C">
+          <li data-letter="A" onclick="pickChoice(this)">The solitary bee isn't really a bee.</li>
+          <li data-letter="B" onclick="pickChoice(this)">DNA lengths are random.</li>
+          <li data-letter="C" onclick="pickChoice(this)">Social bees (honeybees) need more chemical signals to coordinate colony behavior, so natural selection favored bees with more receptor genes.</li>
+          <li data-letter="D" onclick="pickChoice(this)">Solitary bees are evolving into social bees.</li>
+        </ul>
+        <button class="reveal-btn" onclick="revealAnswer(this, 'rb5')">Check Answer</button>
+        <div class="qb-reveal" id="rb5">
+          <strong>Correct: C.</strong> The complexity of communication matches the complexity of social organization. A honeybee colony requires coordination of 50,000+ individuals. A solitary bee only needs to detect food and mates. Natural selection shaped the genome to match the environment — colony life drives more receptor diversity.
+        </div>
+      </div>
+    </div>
+
+    <div class="question-block">
+      <div class="qb-header">
+        <span class="qb-num">Question 6 — CR</span>
+        <span class="qb-meta">PLD 4 · 3 points · Constructed Response</span>
+      </div>
+      <div class="qb-body">
+        <div class="qb-stem">
+          Recent studies suggest that certain pesticides (neonicotinoids) can bind to bee receptor proteins and jam their function. This includes alarm, foraging, and queen recognition receptors.
+          <ul style="margin:10px 0;">
+            <li>Explain, using the structure-function relationship of proteins, HOW a pesticide molecule could disrupt bee communication.</li>
+            <li>Predict how a colony would be affected if most worker bees could not detect alarm or foraging pheromones properly.</li>
+            <li>Evaluate: if a gene mutation gave some bees natural resistance to the pesticide's effects on their receptors, predict how natural selection would act on the bee population over 20 generations of pesticide exposure.</li>
+          </ul>
+        </div>
+        <button class="reveal-btn" onclick="revealAnswer(this, 'rb6')">Reveal Model Response</button>
+        <div class="qb-reveal" id="rb6">
+          <strong>Model response:</strong>
+          <br><br>
+          <strong>Bullet 1:</strong> Protein function depends on protein shape. Receptor proteins are "shaped" to fit a specific pheromone molecule like a lock and key. Pesticide molecules that are structurally similar enough can bind to the receptor's active site, either blocking real pheromones from binding OR triggering a false signal. Either way, the receptor's normal signaling is disrupted. Since pheromone detection is the entire basis of bee communication, the pesticide disables their communication system at the molecular level.
+          <br><br>
+          <strong>Bullet 2:</strong> Without alarm detection, the colony can't respond to threats — predators (wasps, mice) go undetected and can invade. Without foraging detection, bees can't efficiently find or communicate about food sources — colony nutrition collapses. Without queen recognition, worker behavior becomes disorganized; some workers might try to lay eggs; colony social structure falls apart. Eventually the colony starves, is invaded, or collapses (consistent with observed "colony collapse disorder").
+          <br><br>
+          <strong>Bullet 3:</strong> Natural selection would favor resistant bees dramatically. The resistant variants would communicate normally while non-resistant bees' communication failed — resistant bees would have far higher survival and reproductive success. Within 20 generations of consistent pesticide pressure, the resistance allele would increase substantially in frequency. However, if the resistance mutation has trade-offs (e.g., the resistant receptor might respond less sensitively to real pheromones), the adaptation might come with costs. This is a clear case of human-caused selection pressure reshaping a species' genetics — similar to antibiotic resistance in bacteria.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ GRAPH DRILL ════════════════ -->
+<div class="stage" id="stage-graph">
+  <div class="activity-header graph">
+    <h2>Graph-Reading Speed Drill</h2>
+    <p>10 graphs. 2–3 questions each. Goal: read the graph correctly the first time. Instant feedback. Keep moving.</p>
+  </div>
+
+  <div class="graph-progress" id="graph-progress"></div>
+
+  <div id="graph-container">
+    <!-- Filled by JS -->
+  </div>
+
+  <div class="graph-nav">
+    <button class="graph-nav-btn" onclick="prevGraph()" id="graphPrev">← Previous</button>
+    <div class="graph-score">Score: <strong><span id="graphScore">0</span></strong> / <span id="graphTotal">0</span></div>
+    <button class="graph-nav-btn" onclick="nextGraph()" id="graphNext">Next →</button>
+  </div>
+</div>
+
+<!-- ════════════════ VOCAB FLASHCARDS ════════════════ -->
+<div class="stage" id="stage-vocab">
+  <div class="activity-header vocab">
+    <h2>Biology Vocabulary Flashcards</h2>
+    <p>40+ essential terms across all 4 NGSS biology domains. Click the card to flip. Rate your confidence after each — the ones you mark "hard" come back more often.</p>
+  </div>
+
+  <div class="vocab-filters">
+    <div class="vocab-filter active" onclick="filterVocab('all')">All (40)</div>
+    <div class="vocab-filter" onclick="filterVocab('eco')">Ecosystems</div>
+    <div class="vocab-filter" onclick="filterVocab('mol')">Molecules/Organisms</div>
+    <div class="vocab-filter" onclick="filterVocab('evo')">Evolution</div>
+    <div class="vocab-filter" onclick="filterVocab('gen')">Heredity</div>
+    <div class="vocab-filter" onclick="filterVocab('hard')">Only Hard</div>
+  </div>
+
+  <div class="flashcard-controls">
+    <button class="flashcard-btn" onclick="prevCard()">← Back</button>
+    <div class="flashcard-counter">Card <strong id="cardNum">1</strong> of <span id="cardTotal">40</span></div>
+    <button class="flashcard-btn primary" onclick="nextCard()">Next →</button>
+  </div>
+
+  <div class="flashcard-wrap">
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="flashcard-face flashcard-front">
+        <div class="flashcard-label">Term</div>
+        <div class="flashcard-term" id="cardTerm">Loading...</div>
+        <div class="flashcard-domain" id="cardDomain">domain</div>
+        <div class="flashcard-hint">Click to flip</div>
+      </div>
+      <div class="flashcard-face flashcard-back">
+        <div class="flashcard-label">Definition</div>
+        <div class="flashcard-def" id="cardDef">...</div>
+        <div class="flashcard-example" id="cardExample">...</div>
+        <div class="flashcard-hint">Click to flip back</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mastery-tracker">
+    <button class="mastery-btn hard" onclick="rateCard('hard')">Hard · Show Again</button>
+    <button class="mastery-btn medium" onclick="rateCard('medium')">Medium</button>
+    <button class="mastery-btn easy" onclick="rateCard('easy')">Easy · Got It</button>
+  </div>
+
+  <div class="callout insight" style="margin-top: 16px;">
+    <div class="callout-label">💡 How to actually use flashcards</div>
+    Don't just read them. Before flipping, say the definition out loud or in your head. THEN flip to check. If you were right, mark "Easy." If you were close, "Medium." If you had no idea, "Hard." The "Only Hard" filter lets you drill the ones you're weak on.
+  </div>
+</div>
+
+</main>
+
+<footer>
+  DC CAPE Biology Extension Pack · DCI MYP Biology · Mr. Patel
+</footer>
+
+<!-- ══════════════════════ SCRIPTS ══════════════════════ -->
+<script>
+  // ═══ TAB SWITCHING ═══
+  function switchTab(tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelector(`.tab[data-tab="${tab}"]`).classList.add('active');
+    document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+    document.getElementById('stage-' + tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (tab === 'graph' && !graphInitialized) initGraphDrill();
+    if (tab === 'vocab' && !vocabInitialized) initVocab();
+  }
+
+  // ═══ STATE MANAGEMENT ═══
+  function getState() { return JSON.parse(localStorage.getItem('dccapeExt') || '{}'); }
+  function saveState(s) { localStorage.setItem('dccapeExt', JSON.stringify(s)); }
+  function updateState(key, val) {
+    const s = getState();
+    s[key] = val;
+    saveState(s);
+    updateStatuses();
+  }
+
+  // ═══ CR POWER HOUR ═══
+  function revealModel(btn, id) {
+    document.getElementById(id).classList.add('shown');
+    btn.classList.add('revealed');
+    btn.textContent = 'Model Revealed ✓';
+    btn.disabled = true;
+  }
+  function selectScore(btn, crId) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.score-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    updateState(crId + '-score', btn.textContent);
+  }
+
+  // Auto-save textareas
+  document.addEventListener('input', (e) => {
+    if (e.target.matches('.cer-textarea')) {
+      updateState('text-' + e.target.dataset.save, e.target.value);
+    }
+  });
+
+  // ═══ CLUSTER PRACTICE ═══
+  function switchCluster(name) {
+    document.querySelectorAll('.cluster-pill').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+    document.querySelectorAll('.cluster-set').forEach(s => s.classList.remove('active'));
+    document.getElementById('cluster-' + name).classList.add('active');
+  }
+  function pickChoice(el, multi = false) {
+    const list = el.parentElement;
+    if (!multi) {
+      list.querySelectorAll('li').forEach(li => li.classList.remove('selected'));
+    }
+    el.classList.toggle('selected');
+  }
+  function revealAnswer(btn, revealId) {
+    const reveal = document.getElementById(revealId);
+    reveal.classList.add('shown');
+    btn.classList.add('revealed');
+    btn.textContent = 'Revealed ✓';
+    btn.disabled = true;
+    const qb = btn.closest('.question-block');
+    const choices = qb.querySelector('.qb-choices');
+    if (!choices) return;
+    const answer = choices.getAttribute('data-answer');
+    const multiMap = {
+      'multi-salmon3': ['A', 'C', 'D'],
+      'multi-forest2': ['A', 'C'],
+      'multi-bees2': ['A', 'C'],
+      'multi-bees4': ['A', 'B']
+    };
+    if (multiMap[answer]) {
+      choices.querySelectorAll('li').forEach(li => {
+        const letter = li.getAttribute('data-letter');
+        if (multiMap[answer].includes(letter)) {
+          li.classList.add('correct-reveal');
+        } else if (li.classList.contains('selected')) {
+          li.classList.add('wrong-reveal');
+        }
+      });
+    } else if (answer) {
+      choices.querySelectorAll('li').forEach(li => {
+        if (li.getAttribute('data-letter') === answer) {
+          li.classList.add('correct-reveal');
+        } else if (li.classList.contains('selected')) {
+          li.classList.add('wrong-reveal');
+        }
+      });
+    }
+  }
+
+  // ═══ GRAPH DRILL ═══
+  const graphs = [
+    {
+      title: "Graph 1 — Plant Growth vs. Light Intensity",
+      description: "A line graph shows PLANT HEIGHT (cm, y-axis, 0 to 40) vs. LIGHT INTENSITY (lux, x-axis, 0 to 2000). The line rises steeply from 0 to 1200 lux (reaching ~35 cm), then levels off between 1200–2000 lux.",
+      svg: `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;">
+        <line x1="40" y1="190" x2="300" y2="190" stroke="#333" stroke-width="2"/>
+        <line x1="40" y1="20" x2="40" y2="190" stroke="#333" stroke-width="2"/>
+        <text x="170" y="215" text-anchor="middle" font-size="11" fill="#333">Light Intensity (lux)</text>
+        <text x="15" y="105" text-anchor="middle" font-size="11" fill="#333" transform="rotate(-90 15 105)">Height (cm)</text>
+        <text x="40" y="203" text-anchor="middle" font-size="9" fill="#666">0</text>
+        <text x="170" y="203" text-anchor="middle" font-size="9" fill="#666">1000</text>
+        <text x="300" y="203" text-anchor="middle" font-size="9" fill="#666">2000</text>
+        <text x="30" y="193" text-anchor="end" font-size="9" fill="#666">0</text>
+        <text x="30" y="100" text-anchor="end" font-size="9" fill="#666">20</text>
+        <text x="30" y="25" text-anchor="end" font-size="9" fill="#666">40</text>
+        <path d="M40,190 Q80,100 150,40 T300,25" stroke="#2F7A3E" stroke-width="3" fill="none"/>
+        <circle cx="40" cy="190" r="3" fill="#2F7A3E"/>
+        <circle cx="100" cy="135" r="3" fill="#2F7A3E"/>
+        <circle cx="175" cy="55" r="3" fill="#2F7A3E"/>
+        <circle cx="250" cy="30" r="3" fill="#2F7A3E"/>
+        <circle cx="300" cy="25" r="3" fill="#2F7A3E"/>
+      </svg>`,
+      questions: [
+        { q: "At what approximate light intensity does growth start to level off?", a: ["~200 lux", "~1200 lux", "~2000 lux", "Growth never levels off"], correct: 1, fb: "At about 1200 lux, the curve flattens — this is the 'saturation point' where more light doesn't help much." },
+        { q: "What biological process explains the leveling off?", a: ["Plants die at high light", "Photosynthesis has a maximum rate based on other factors (CO₂, enzymes)", "Light becomes a poison", "Plants stop needing light"], correct: 1, fb: "Photosynthesis rate is limited by other factors once light is abundant — this is a 'limiting factor' concept." }
+      ]
+    },
+    {
+      title: "Graph 2 — Predator & Prey Populations Over Time",
+      description: "A line graph shows two populations over 30 years. The PREY (rabbits) oscillates between 500 and 2000. The PREDATOR (foxes) oscillates between 50 and 300. The predator peaks LAG ABOUT 2 YEARS BEHIND the prey peaks.",
+      svg: `<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;">
+        <line x1="40" y1="190" x2="320" y2="190" stroke="#333" stroke-width="2"/>
+        <line x1="40" y1="20" x2="40" y2="190" stroke="#333" stroke-width="2"/>
+        <text x="180" y="215" text-anchor="middle" font-size="11" fill="#333">Time (years)</text>
+        <text x="40" y="203" text-anchor="middle" font-size="9" fill="#666">0</text>
+        <text x="180" y="203" text-anchor="middle" font-size="9" fill="#666">15</text>
+        <text x="320" y="203" text-anchor="middle" font-size="9" fill="#666">30</text>
+        <path d="M40,120 Q70,40 110,60 Q150,130 190,50 Q230,120 270,45 Q310,110 320,80" stroke="#2A6B3C" stroke-width="2.5" fill="none"/>
+        <path d="M40,170 Q80,150 120,90 Q160,170 200,100 Q240,170 280,95 Q315,170 320,150" stroke="#C44536" stroke-width="2.5" fill="none"/>
+        <rect x="215" y="25" width="12" height="3" fill="#2A6B3C"/>
+        <text x="230" y="30" font-size="10" fill="#333">Prey (rabbits)</text>
+        <rect x="215" y="40" width="12" height="3" fill="#C44536"/>
+        <text x="230" y="45" font-size="10" fill="#333">Predator (foxes)</text>
+      </svg>`,
+      questions: [
+        { q: "What is the pattern between predator and prey populations?", a: ["They always match exactly", "The predator population peaks AFTER the prey population peaks", "The prey always outnumbers the predator", "There is no pattern"], correct: 1, fb: "Classic predator-prey cycle: when prey is abundant, predators reproduce more. Predator increase LAGS prey increase by ~2 years." },
+        { q: "What happens to the prey population right after the predator peak?", a: ["It increases rapidly", "It decreases, likely because predator pressure is highest", "It stays the same", "It goes extinct"], correct: 1, fb: "After a predator peak, predation pressure crashes prey populations — which then causes predators to crash from starvation." },
+        { q: "What does this tell you about ecosystem interdependence?", a: ["Species are independent", "The two populations regulate each other in a feedback loop", "Only prey affects predator", "Only predator affects prey"], correct: 1, fb: "This is a feedback loop — each population affects the other. This is why biodiversity matters: removing one species disrupts many others." }
+      ]
+    },
+    {
+      title: "Graph 3 — pH Effect on Enzyme Activity",
+      description: "A bell-curve graph shows ENZYME ACTIVITY (%, y-axis, 0 to 100) across pH levels (x-axis, 1 to 14). Activity peaks at pH 7 (~100%), drops to ~40% at pH 4 and pH 10, and is near 0 at pH 1–2 and pH 12–14.",
+      svg: `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;">
+        <line x1="40" y1="190" x2="300" y2="190" stroke="#333" stroke-width="2"/>
+        <line x1="40" y1="20" x2="40" y2="190" stroke="#333" stroke-width="2"/>
+        <text x="170" y="215" text-anchor="middle" font-size="11" fill="#333">pH</text>
+        <text x="15" y="105" text-anchor="middle" font-size="11" fill="#333" transform="rotate(-90 15 105)">Enzyme Activity (%)</text>
+        <text x="40" y="203" text-anchor="middle" font-size="9" fill="#666">1</text>
+        <text x="170" y="203" text-anchor="middle" font-size="9" fill="#666">7</text>
+        <text x="300" y="203" text-anchor="middle" font-size="9" fill="#666">14</text>
+        <text x="30" y="193" text-anchor="end" font-size="9" fill="#666">0</text>
+        <text x="30" y="25" text-anchor="end" font-size="9" fill="#666">100</text>
+        <path d="M40,190 Q90,180 130,80 Q170,20 210,80 Q250,180 300,190" stroke="#5535A3" stroke-width="3" fill="none"/>
+      </svg>`,
+      questions: [
+        { q: "What is this enzyme's optimal pH?", a: ["pH 2", "pH 7", "pH 12", "pH 14"], correct: 1, fb: "Peak activity is at pH 7 — this is a neutral-pH enzyme (like most enzymes in your cells). Stomach enzymes have different optimal pH." },
+        { q: "Why does enzyme activity drop at extreme pH values?", a: ["Extreme pH denatures the enzyme, changing its shape", "Enzymes don't need the right pH", "The enzyme is working harder", "pH has no effect on proteins"], correct: 0, fb: "At extreme pH, the enzyme's 3D shape changes (denatures). Since structure determines function, the enzyme can no longer bind its substrate. This connects to the 'structure-function' principle." }
+      ]
+    },
+    {
+      title: "Graph 4 — Bacterial Growth in Different Conditions",
+      description: "A bar graph compares BACTERIAL COLONY COUNT (y-axis, 0 to 500) under 4 conditions: NORMAL (~450), LOW OXYGEN (~120), NO NUTRIENTS (~20), ADDED ANTIBIOTIC (~5).",
+      svg: `<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;">
+        <line x1="40" y1="190" x2="320" y2="190" stroke="#333" stroke-width="2"/>
+        <line x1="40" y1="20" x2="40" y2="190" stroke="#333" stroke-width="2"/>
+        <text x="15" y="105" text-anchor="middle" font-size="11" fill="#333" transform="rotate(-90 15 105)">Colony Count</text>
+        <rect x="65" y="42" width="45" height="148" fill="#2F7A3E"/>
+        <rect x="135" y="145" width="45" height="45" fill="#C99A2E"/>
+        <rect x="205" y="182" width="45" height="8" fill="#C44536"/>
+        <rect x="275" y="188" width="45" height="2" fill="#8B2A1F"/>
+        <text x="87" y="205" text-anchor="middle" font-size="9" fill="#333">Normal</text>
+        <text x="157" y="205" text-anchor="middle" font-size="9" fill="#333">Low O₂</text>
+        <text x="227" y="205" text-anchor="middle" font-size="9" fill="#333">No nutr.</text>
+        <text x="297" y="205" text-anchor="middle" font-size="9" fill="#333">Antibiotic</text>
+        <text x="30" y="193" text-anchor="end" font-size="9" fill="#666">0</text>
+        <text x="30" y="108" text-anchor="end" font-size="9" fill="#666">250</text>
+        <text x="30" y="25" text-anchor="end" font-size="9" fill="#666">500</text>
+      </svg>`,
+      questions: [
+        { q: "Which condition had the BIGGEST impact on bacterial growth?", a: ["Low oxygen", "No nutrients", "Added antibiotic", "Normal"], correct: 2, fb: "Antibiotic dropped colonies from 450 to ~5 — the most dramatic effect. Antibiotics are specifically designed to kill bacteria." },
+        { q: "What does the 'low oxygen' result tell you about these bacteria?", a: ["They require oxygen to survive", "They don't need oxygen at all", "They grow better in low oxygen", "Oxygen is toxic to them"], correct: 0, fb: "Growth dropped significantly without oxygen — these are aerobic bacteria, relying on oxygen for cellular respiration." }
+      ]
+    },
+    {
+      title: "Graph 5 — Allele Frequency Over Generations",
+      description: "A line graph shows the frequency of the DARK MOTH allele over 50 generations during industrial pollution. Starts at 10% in generation 0, rises steadily to 80% by generation 30, then plateaus at 80% through generation 50.",
+      svg: `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;">
+        <line x1="40" y1="190" x2="300" y2="190" stroke="#333" stroke-width="2"/>
+        <line x1="40" y1="20" x2="40" y2="190" stroke="#333" stroke-width="2"/>
+        <text x="170" y="215" text-anchor="middle" font-size="11" fill="#333">Generations</text>
+        <text x="15" y="105" text-anchor="middle" font-size="11" fill="#333" transform="rotate(-90 15 105)">Dark Allele %</text>
+        <text x="40" y="203" text-anchor="middle" font-size="9" fill="#666">0</text>
+        <text x="170" y="203" text-anchor="middle" font-size="9" fill="#666">25</text>
+        <text x="300" y="203" text-anchor="middle" font-size="9" fill="#666">50</text>
+        <text x="30" y="193" text-anchor="end" font-size="9" fill="#666">0</text>
+        <text x="30" y="50" text-anchor="end" font-size="9" fill="#666">100</text>
+        <path d="M40,175 Q90,140 140,90 Q190,50 240,45 L300,45" stroke="#1B3A6B" stroke-width="3" fill="none"/>
+      </svg>`,
+      questions: [
+        { q: "What happened to the dark allele frequency between generations 0 and 30?", a: ["Stayed constant", "Increased from ~10% to ~80%", "Decreased", "Fluctuated randomly"], correct: 1, fb: "This is natural selection in action — dark moths had a survival advantage on soot-covered trees, so the dark allele rapidly rose in frequency." },
+        { q: "What is the BEST explanation for the plateau after generation 30?", a: ["The environment stopped changing", "Dark moths went extinct", "The allele reached a balance where light moths still have some survival advantage (e.g., in less-polluted areas)", "Evolution stopped working"], correct: 2, fb: "The plateau at 80% (not 100%) suggests some balancing selection — light moths still survive in some environments. Pure selection would drive it to 100%." }
+      ]
+    },
+    {
+      title: "Graph 6 — Population Growth Curve",
+      description: "An S-shaped curve (logistic growth) shows POPULATION SIZE (y-axis, 0 to 10,000) over TIME (x-axis, 0 to 20 years). Slow growth years 0-4, rapid growth years 4-12, leveling off at ~9,000 (carrying capacity) years 15-20.",
+      svg: `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;">
+        <line x1="40" y1="190" x2="300" y2="190" stroke="#333" stroke-width="2"/>
+        <line x1="40" y1="20" x2="40" y2="190" stroke="#333" stroke-width="2"/>
+        <line x1="40" y1="35" x2="300" y2="35" stroke="#C44536" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="295" y="30" text-anchor="end" font-size="9" fill="#C44536">Carrying capacity</text>
+        <text x="170" y="215" text-anchor="middle" font-size="11" fill="#333">Time (years)</text>
+        <text x="15" y="105" text-anchor="middle" font-size="11" fill="#333" transform="rotate(-90 15 105)">Population</text>
+        <path d="M40,180 Q60,178 100,170 Q140,140 170,80 Q210,40 260,38 L300,38" stroke="#2F7A3E" stroke-width="3" fill="none"/>
+      </svg>`,
+      questions: [
+        { q: "What is the name for the maximum population the environment can support?", a: ["Exponential growth", "Carrying capacity", "Natural selection", "Competitive exclusion"], correct: 1, fb: "Carrying capacity = the max population an environment can sustainably support based on available resources (food, water, space)." },
+        { q: "What causes the population to level off instead of growing forever?", a: ["Random chance", "Limiting resources (food, space, competition)", "The species gets bored", "Graphs always level off"], correct: 1, fb: "As population grows, resources become limited. Competition increases, birth rates drop, death rates rise — growth slows until it matches resource availability." }
+      ]
+    },
+    {
+      title: "Graph 7 — Enzyme Reaction Rate vs. Temperature",
+      description: "A bell curve shows REACTION RATE (y-axis) vs. TEMPERATURE (x-axis, 0 to 80°C). Rate rises steadily from 0°C, peaks sharply at about 37°C, then drops rapidly after 45°C, reaching zero by 60°C.",
+      svg: `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;">
+        <line x1="40" y1="190" x2="300" y2="190" stroke="#333" stroke-width="2"/>
+        <line x1="40" y1="20" x2="40" y2="190" stroke="#333" stroke-width="2"/>
+        <text x="170" y="215" text-anchor="middle" font-size="11" fill="#333">Temperature (°C)</text>
+        <text x="15" y="105" text-anchor="middle" font-size="11" fill="#333" transform="rotate(-90 15 105)">Reaction Rate</text>
+        <text x="40" y="203" text-anchor="middle" font-size="9" fill="#666">0</text>
+        <text x="170" y="203" text-anchor="middle" font-size="9" fill="#666">40</text>
+        <text x="300" y="203" text-anchor="middle" font-size="9" fill="#666">80</text>
+        <path d="M40,188 Q70,170 110,120 Q140,55 170,30 Q195,45 210,120 Q230,180 260,188 L300,190" stroke="#5535A3" stroke-width="3" fill="none"/>
+        <circle cx="170" cy="30" r="4" fill="#C99A2E"/>
+        <text x="180" y="28" font-size="10" fill="#8B6A1E">Optimum</text>
+      </svg>`,
+      questions: [
+        { q: "What is this enzyme's optimal temperature?", a: ["~20°C", "~37°C (around body temp)", "~55°C", "~80°C"], correct: 1, fb: "37°C is body temperature — this is a human enzyme or a warm-blooded animal enzyme. Most human enzymes work best at this temp." },
+        { q: "Why does activity drop sharply after 45°C?", a: ["The enzyme works too fast", "The enzyme denatures — heat breaks the bonds holding its 3D shape", "Higher temperature creates more enzymes", "The enzyme freezes"], correct: 1, fb: "High heat disrupts the hydrogen bonds and ionic interactions that hold the protein's 3D shape. Once denatured, the enzyme can't bind substrate → activity crashes." }
+      ]
+    },
+    {
+      title: "Graph 8 — Photosynthesis vs. CO₂ Concentration",
+      description: "A line graph shows RATE OF PHOTOSYNTHESIS (y-axis) vs. CO₂ CONCENTRATION (x-axis, 0 to 1000 ppm). Rate rises sharply from 0 to 400 ppm, continues rising more slowly from 400-800 ppm, and levels off around 800+ ppm.",
+      svg: `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;">
+        <line x1="40" y1="190" x2="300" y2="190" stroke="#333" stroke-width="2"/>
+        <line x1="40" y1="20" x2="40" y2="190" stroke="#333" stroke-width="2"/>
+        <text x="170" y="215" text-anchor="middle" font-size="11" fill="#333">CO₂ (ppm)</text>
+        <text x="15" y="105" text-anchor="middle" font-size="11" fill="#333" transform="rotate(-90 15 105)">Photosynthesis Rate</text>
+        <text x="40" y="203" text-anchor="middle" font-size="9" fill="#666">0</text>
+        <text x="170" y="203" text-anchor="middle" font-size="9" fill="#666">500</text>
+        <text x="300" y="203" text-anchor="middle" font-size="9" fill="#666">1000</text>
+        <path d="M40,190 Q80,100 140,55 Q200,35 260,30 L300,28" stroke="#2A6B3C" stroke-width="3" fill="none"/>
+      </svg>`,
+      questions: [
+        { q: "At low CO₂ levels (0–400 ppm), what is the LIMITING factor for photosynthesis?", a: ["Light", "CO₂ itself", "Temperature", "Water"], correct: 1, fb: "The steep slope shows adding more CO₂ directly increases rate — meaning CO₂ is the bottleneck. Once CO₂ is abundant, other factors become limiting." },
+        { q: "Current atmospheric CO₂ is ~420 ppm. Based on this graph, would raising it to 800 ppm (hypothetical) significantly boost photosynthesis?", a: ["Yes, it would double photosynthesis rate", "Modestly — the curve has flattened so returns are diminishing", "It would kill plants", "No change at all"], correct: 1, fb: "The curve flattens — going from 400 to 800 ppm gives some boost, but not proportional. Other factors (light, nutrients) become more limiting." }
+      ]
+    },
+    {
+      title: "Graph 9 — Biodiversity vs. Distance from Disturbance",
+      description: "A scatter plot shows NUMBER OF SPECIES (y-axis, 0 to 80) vs. DISTANCE FROM POLLUTED RIVER (meters, x-axis, 0 to 500). Points cluster low (10-20 species) near the river (0-100m) and rise to 60-75 species at 400-500m distance.",
+      svg: `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;">
+        <line x1="40" y1="190" x2="300" y2="190" stroke="#333" stroke-width="2"/>
+        <line x1="40" y1="20" x2="40" y2="190" stroke="#333" stroke-width="2"/>
+        <text x="170" y="215" text-anchor="middle" font-size="11" fill="#333">Distance from River (m)</text>
+        <text x="15" y="105" text-anchor="middle" font-size="11" fill="#333" transform="rotate(-90 15 105)">Species Count</text>
+        <text x="40" y="203" text-anchor="middle" font-size="9" fill="#666">0</text>
+        <text x="170" y="203" text-anchor="middle" font-size="9" fill="#666">250</text>
+        <text x="300" y="203" text-anchor="middle" font-size="9" fill="#666">500</text>
+        <circle cx="55" cy="175" r="4" fill="#1B3A6B"/>
+        <circle cx="70" cy="168" r="4" fill="#1B3A6B"/>
+        <circle cx="95" cy="160" r="4" fill="#1B3A6B"/>
+        <circle cx="130" cy="130" r="4" fill="#1B3A6B"/>
+        <circle cx="155" cy="105" r="4" fill="#1B3A6B"/>
+        <circle cx="185" cy="80" r="4" fill="#1B3A6B"/>
+        <circle cx="220" cy="60" r="4" fill="#1B3A6B"/>
+        <circle cx="255" cy="45" r="4" fill="#1B3A6B"/>
+        <circle cx="285" cy="35" r="4" fill="#1B3A6B"/>
+      </svg>`,
+      questions: [
+        { q: "What is the general trend?", a: ["Species count increases with distance from the polluted river", "Species count decreases with distance", "No relationship", "Distance doesn't matter"], correct: 0, fb: "Clear positive correlation — further from pollution = more biodiversity. Pollution is suppressing biodiversity near the river." },
+        { q: "What does this suggest about the pollution's effect?", a: ["It has no effect", "It harms biodiversity, with effects strongest closer to the source", "It increases biodiversity", "Species don't respond to pollution"], correct: 1, fb: "Classic pollution-biodiversity relationship — effects are concentrated where the source is, dissipating with distance." }
+      ]
+    },
+    {
+      title: "Graph 10 — Inheritance Pattern in a Pedigree",
+      description: "A pedigree diagram shows 3 generations. Generation I: unaffected male + unaffected female. Generation II: 4 children — 2 affected males, 1 unaffected male, 1 unaffected female. Generation III (from the unaffected female married to an unaffected male): 1 affected male, 1 unaffected female, 1 unaffected male. Affected individuals are ONLY MALES. Unaffected females are carriers.",
+      svg: `<svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;">
+        <text x="170" y="15" text-anchor="middle" font-size="11" fill="#333" font-weight="bold">Pedigree</text>
+        <!-- Gen I -->
+        <rect x="130" y="30" width="16" height="16" fill="white" stroke="#333" stroke-width="1.5"/>
+        <circle cx="180" cy="38" r="8" fill="white" stroke="#333" stroke-width="1.5"/>
+        <line x1="146" y1="38" x2="172" y2="38" stroke="#333" stroke-width="1.5"/>
+        <line x1="160" y1="38" x2="160" y2="70" stroke="#333" stroke-width="1"/>
+        <!-- Gen II -->
+        <line x1="80" y1="70" x2="240" y2="70" stroke="#333" stroke-width="1"/>
+        <line x1="80" y1="70" x2="80" y2="85" stroke="#333" stroke-width="1"/>
+        <line x1="130" y1="70" x2="130" y2="85" stroke="#333" stroke-width="1"/>
+        <line x1="180" y1="70" x2="180" y2="85" stroke="#333" stroke-width="1"/>
+        <line x1="240" y1="70" x2="240" y2="85" stroke="#333" stroke-width="1"/>
+        <rect x="72" y="85" width="16" height="16" fill="#333" stroke="#333" stroke-width="1.5"/>
+        <rect x="122" y="85" width="16" height="16" fill="#333" stroke="#333" stroke-width="1.5"/>
+        <rect x="172" y="85" width="16" height="16" fill="white" stroke="#333" stroke-width="1.5"/>
+        <circle cx="240" cy="93" r="8" fill="white" stroke="#333" stroke-width="1.5" stroke-dasharray="2,2"/>
+        <!-- Gen II partner -->
+        <rect x="262" y="85" width="16" height="16" fill="white" stroke="#333" stroke-width="1.5"/>
+        <line x1="248" y1="93" x2="262" y2="93" stroke="#333" stroke-width="1.5"/>
+        <line x1="255" y1="93" x2="255" y2="130" stroke="#333" stroke-width="1"/>
+        <!-- Gen III -->
+        <line x1="225" y1="130" x2="290" y2="130" stroke="#333" stroke-width="1"/>
+        <line x1="225" y1="130" x2="225" y2="150" stroke="#333" stroke-width="1"/>
+        <line x1="255" y1="130" x2="255" y2="150" stroke="#333" stroke-width="1"/>
+        <line x1="290" y1="130" x2="290" y2="150" stroke="#333" stroke-width="1"/>
+        <rect x="217" y="150" width="16" height="16" fill="#333" stroke="#333" stroke-width="1.5"/>
+        <circle cx="255" cy="158" r="8" fill="white" stroke="#333" stroke-width="1.5"/>
+        <rect x="282" y="150" width="16" height="16" fill="white" stroke="#333" stroke-width="1.5"/>
+        <!-- Legend -->
+        <rect x="30" y="185" width="10" height="10" fill="#333"/>
+        <text x="45" y="194" font-size="9" fill="#333">Affected</text>
+        <rect x="100" y="185" width="10" height="10" fill="white" stroke="#333"/>
+        <text x="115" y="194" font-size="9" fill="#333">Unaffected</text>
+        <rect x="180" y="185" width="10" height="10" fill="white" stroke="#333"/>
+        <text x="195" y="194" font-size="9" fill="#333">□=Male ○=Female</text>
+      </svg>`,
+      questions: [
+        { q: "What pattern of inheritance does this pedigree most likely show?", a: ["Autosomal dominant", "X-linked recessive", "Mitochondrial", "Random"], correct: 1, fb: "Only males are affected; unaffected female carriers pass it to sons. Classic X-linked recessive pattern (like color blindness or hemophilia)." },
+        { q: "If the unaffected Gen II daughter (shown as a carrier) has another child, what is the approximate probability it will be an affected son?", a: ["0% — the trait has disappeared", "25% — half of boys born will be affected", "50%", "100%"], correct: 1, fb: "A carrier mother (X^A X^a) with an unaffected father (X^A Y): ¼ chance of affected son (X^a Y). For any child: 25% affected son, 25% carrier daughter, 25% unaffected son, 25% unaffected daughter." }
+      ]
+    }
+  ];
+
+  let currentGraph = 0;
+  let graphInitialized = false;
+  let graphAnswers = {};
+
+  function initGraphDrill() {
+    graphInitialized = true;
+    renderProgress();
+    renderGraph();
+    updateGraphScore();
+  }
+
+  function renderProgress() {
+    const pw = document.getElementById('graph-progress');
+    pw.innerHTML = graphs.map((_, i) =>
+      `<div class="graph-dot ${i === currentGraph ? 'active' : ''} ${graphAnswers['g'+i] === 'done' ? 'done' : ''}">${i+1}</div>`
+    ).join('');
+  }
+
+  function renderGraph() {
+    const g = graphs[currentGraph];
+    const container = document.getElementById('graph-container');
+    container.innerHTML = `
+      <div class="graph-card">
+        <div class="graph-card-title">${g.title}</div>
+        <div class="graph-viz">${g.svg}</div>
+        <div class="figure" style="margin-top:0;"><em>${g.description}</em></div>
+        ${g.questions.map((q, qi) => `
+          <div class="graph-q">
+            <div class="graph-q-label">Question ${qi+1}</div>
+            <div class="graph-q-stem">${q.q}</div>
+            <div class="graph-answers">
+              ${q.a.map((ans, ai) => `
+                <button class="graph-ans-btn" onclick="checkGraphAnswer(this, ${currentGraph}, ${qi}, ${ai})">${ans}</button>
+              `).join('')}
+            </div>
+            <div class="graph-feedback" id="fb-${currentGraph}-${qi}"></div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    document.getElementById('graphPrev').disabled = currentGraph === 0;
+    document.getElementById('graphNext').disabled = currentGraph === graphs.length - 1;
+    document.getElementById('graphTotal').textContent = graphs.reduce((s, g) => s + g.questions.length, 0);
+  }
+
+  function checkGraphAnswer(btn, gi, qi, ai) {
+    const q = graphs[gi].questions[qi];
+    const key = `g${gi}-q${qi}`;
+    if (graphAnswers[key]) return; // already answered
+    const isCorrect = ai === q.correct;
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    if (!isCorrect) {
+      // also show the correct answer
+      const allBtns = btn.parentElement.querySelectorAll('.graph-ans-btn');
+      allBtns[q.correct].classList.add('correct');
+    }
+    const fb = document.getElementById(`fb-${gi}-${qi}`);
+    fb.classList.add('shown', isCorrect ? 'correct' : 'wrong');
+    fb.textContent = (isCorrect ? '✓ Correct. ' : '✗ Not quite. ') + q.fb;
+    // Disable all buttons for this question
+    btn.parentElement.querySelectorAll('.graph-ans-btn').forEach(b => b.disabled = true);
+    graphAnswers[key] = isCorrect;
+    // Mark graph as done if all qs answered
+    const allDone = graphs[gi].questions.every((_, qqi) => graphAnswers[`g${gi}-q${qqi}`] !== undefined);
+    if (allDone) graphAnswers['g'+gi] = 'done';
+    renderProgress();
+    updateGraphScore();
+    updateState('graph-answers', graphAnswers);
+  }
+
+  function updateGraphScore() {
+    let correct = 0;
+    Object.entries(graphAnswers).forEach(([k, v]) => {
+      if (k.includes('-q') && v === true) correct++;
+    });
+    document.getElementById('graphScore').textContent = correct;
+  }
+
+  function prevGraph() { if (currentGraph > 0) { currentGraph--; renderProgress(); renderGraph(); } }
+  function nextGraph() { if (currentGraph < graphs.length - 1) { currentGraph++; renderProgress(); renderGraph(); } }
+
+  // ═══ VOCAB FLASHCARDS ═══
+  const vocab = [
+    // ECOSYSTEMS
+    { term: "producer", domain: "eco", def: "An organism that makes its own food (usually through photosynthesis). Forms the base of food chains.", ex: "Examples: plants, algae, cyanobacteria." },
+    { term: "consumer", domain: "eco", def: "An organism that gets energy by eating other organisms.", ex: "Primary consumers eat producers (rabbits, deer). Secondary consumers eat primary consumers (foxes, hawks)." },
+    { term: "decomposer", domain: "eco", def: "An organism that breaks down dead matter, returning nutrients to the soil/air.", ex: "Examples: bacteria, fungi, worms. They close the nutrient cycle." },
+    { term: "trophic level", domain: "eco", def: "A position in the food chain based on energy source.", ex: "Level 1: producers. Level 2: primary consumers. ~90% of energy is lost at each level." },
+    { term: "carbon cycle", domain: "eco", def: "The movement of carbon atoms between the atmosphere, organisms, oceans, and soil.", ex: "CO₂ is absorbed by plants → becomes glucose → eaten → respired back to CO₂." },
+    { term: "nitrogen cycle", domain: "eco", def: "The movement of nitrogen between atmosphere, soil, and organisms, requiring bacteria to fix N₂ into usable forms.", ex: "Plants can't use N₂ gas directly — bacteria convert it to ammonia/nitrates." },
+    { term: "carrying capacity", domain: "eco", def: "The maximum population size an environment can sustain given its resources.", ex: "Limited by food, water, space, predation. Populations oscillate around it." },
+    { term: "biodiversity", domain: "eco", def: "The variety of species in an ecosystem. Higher biodiversity = more resilience to disturbance.", ex: "A forest with 50 tree species is more resilient than one with 5 species." },
+    { term: "keystone species", domain: "eco", def: "A species whose impact on its ecosystem is far greater than its abundance would suggest.", ex: "Sea otters keep sea urchins in check, allowing kelp forests to thrive." },
+    { term: "ecological succession", domain: "eco", def: "The gradual change in species composition of an ecosystem over time.", ex: "After a fire: first grasses, then shrubs, then pioneer trees, then mature forest." },
+
+    // MOLECULES TO ORGANISMS
+    { term: "photosynthesis", domain: "mol", def: "The process by which plants convert light energy into chemical energy stored in glucose.", ex: "6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂" },
+    { term: "cellular respiration", domain: "mol", def: "The process by which cells break down glucose to release energy as ATP.", ex: "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP (energy)" },
+    { term: "ATP", domain: "mol", def: "Adenosine triphosphate — the energy currency of cells. Used for almost every life function.", ex: "Muscle contraction, active transport, protein synthesis all require ATP." },
+    { term: "chloroplast", domain: "mol", def: "The organelle where photosynthesis takes place. Contains chlorophyll.", ex: "Found only in plant cells and some protists." },
+    { term: "mitochondrion", domain: "mol", def: "The organelle where cellular respiration takes place. Nicknamed the 'powerhouse of the cell.'", ex: "Cells with high energy needs (muscle, brain) have many mitochondria." },
+    { term: "enzyme", domain: "mol", def: "A protein that speeds up a chemical reaction. Each enzyme is specific to one reaction.", ex: "Amylase breaks down starch; pepsin breaks down protein in the stomach." },
+    { term: "substrate", domain: "mol", def: "The specific molecule an enzyme acts on.", ex: "Sucrase's substrate is sucrose (which it breaks into glucose + fructose)." },
+    { term: "denature", domain: "mol", def: "When a protein loses its 3D shape (from heat, pH, etc.), making it non-functional.", ex: "Cooking an egg denatures its proteins — which is why the white turns solid and can't be reversed." },
+    { term: "amino acid", domain: "mol", def: "The building block of proteins. 20 different amino acids combine in sequences to make proteins.", ex: "The sequence of amino acids (coded by DNA) determines the protein's function." },
+    { term: "homeostasis", domain: "mol", def: "The maintenance of stable internal conditions in an organism.", ex: "Body temperature, blood sugar, and pH are all tightly regulated." },
+
+    // EVOLUTION
+    { term: "natural selection", domain: "evo", def: "The process where individuals with advantageous traits survive and reproduce more, passing those traits to the next generation.", ex: "Darwin's finches: deeper beaks survived droughts → more deep-beaked offspring." },
+    { term: "adaptation", domain: "evo", def: "A trait that helps an organism survive and reproduce in its environment. Develops over generations through natural selection.", ex: "Camouflage in peppered moths; antibiotic resistance in bacteria." },
+    { term: "fitness", domain: "evo", def: "How well an organism can survive AND reproduce in its environment. Measured by number of offspring.", ex: "A strong elephant that can't reproduce has low fitness. A smaller one with many offspring has high fitness." },
+    { term: "speciation", domain: "evo", def: "The process by which one species splits into two or more distinct species.", ex: "Often occurs when populations become geographically isolated and evolve separately." },
+    { term: "common ancestor", domain: "evo", def: "A species from which two or more current species descended.", ex: "Humans and chimps share a common ancestor ~6 million years ago." },
+    { term: "homologous structures", domain: "evo", def: "Similar body structures in different species, indicating common ancestry (even if used for different functions).", ex: "Bat wing, whale flipper, human arm — same bone structure, different uses." },
+    { term: "vestigial structure", domain: "evo", def: "A body part that has lost its original function through evolution but is still present.", ex: "Appendix in humans, hip bones in whales." },
+    { term: "mutation", domain: "evo", def: "A change in DNA sequence. Source of all new genetic variation, which evolution acts upon.", ex: "Most mutations are neutral or harmful; rarely, one is beneficial and spreads through a population." },
+    { term: "extinction", domain: "evo", def: "When all members of a species die, ending the lineage.", ex: "Happens when environmental change is too fast or too drastic for the species to adapt." },
+    { term: "gene flow", domain: "evo", def: "The transfer of genetic variation between populations, through migration or interbreeding.", ex: "When two populations of a species meet and interbreed, they mix their alleles." },
+
+    // HEREDITY
+    { term: "allele", domain: "gen", def: "A variant of a gene. Different alleles produce different traits (e.g., blue vs. brown eyes).", ex: "Humans have 2 alleles of each gene — one from each parent." },
+    { term: "genotype", domain: "gen", def: "The actual allele combination an organism has (e.g., TT, Tt, or tt).", ex: "Both TT and Tt give a tall phenotype, but different genotypes." },
+    { term: "phenotype", domain: "gen", def: "The observable physical trait that results from a genotype.", ex: "Tall, blue eyes, blood type A." },
+    { term: "dominant", domain: "gen", def: "An allele that is expressed when at least one copy is present (written uppercase, e.g., T).", ex: "If T = tall is dominant over t = short, then Tt individuals are tall." },
+    { term: "recessive", domain: "gen", def: "An allele that is only expressed when two copies are present (written lowercase, e.g., t).", ex: "Only tt individuals would be short if 't' is recessive." },
+    { term: "homozygous", domain: "gen", def: "Having two identical alleles for a gene (TT or tt).", ex: "TT = homozygous dominant. tt = homozygous recessive." },
+    { term: "heterozygous", domain: "gen", def: "Having two different alleles for a gene (Tt).", ex: "Also called a 'carrier' for recessive diseases." },
+    { term: "Punnett square", domain: "gen", def: "A grid used to predict the probability of offspring genotypes and phenotypes from a cross.", ex: "Rows = one parent's gametes, columns = the other's. Squares = possible combinations." },
+    { term: "codominance", domain: "gen", def: "When two alleles are both fully expressed in a heterozygote.", ex: "Blood type AB: both A and B antigens appear on red blood cells." },
+    { term: "incomplete dominance", domain: "gen", def: "When heterozygotes show a blended phenotype between the two parents.", ex: "Red flower × White flower → Pink flowers (all heterozygous)." },
+    { term: "pedigree", domain: "gen", def: "A diagram showing the inheritance of a trait across multiple generations of a family.", ex: "Circles = females, squares = males; filled = affected, empty = unaffected." },
+    { term: "sex-linked trait", domain: "gen", def: "A trait whose gene is located on a sex chromosome (usually X).", ex: "Color blindness and hemophilia are X-linked recessive — more common in males." },
+  ];
+
+  let currentCard = 0;
+  let currentVocabList = vocab;
+  let vocabInitialized = false;
+  let masteryMap = {};
+
+  function initVocab() {
+    vocabInitialized = true;
+    const saved = getState();
+    if (saved.masteryMap) masteryMap = saved.masteryMap;
+    renderCard();
+  }
+
+  function renderCard() {
+    if (currentVocabList.length === 0) {
+      document.getElementById('cardTerm').textContent = 'No cards in this filter!';
+      document.getElementById('cardDomain').textContent = 'Try another filter';
+      document.getElementById('cardDef').textContent = '—';
+      document.getElementById('cardExample').textContent = '';
+      return;
+    }
+    const card = currentVocabList[currentCard];
+    const domainNames = { eco: 'Ecosystems', mol: 'Molecules to Organisms', evo: 'Biological Evolution', gen: 'Heredity' };
+    document.getElementById('cardTerm').textContent = card.term;
+    document.getElementById('cardDomain').textContent = domainNames[card.domain];
+    document.getElementById('cardDef').textContent = card.def;
+    document.getElementById('cardExample').textContent = card.ex;
+    document.getElementById('cardNum').textContent = currentCard + 1;
+    document.getElementById('cardTotal').textContent = currentVocabList.length;
+    document.getElementById('flashcard').classList.remove('flipped');
+  }
+
+  function flipCard() {
+    document.getElementById('flashcard').classList.toggle('flipped');
+  }
+  function nextCard() {
+    if (currentCard < currentVocabList.length - 1) currentCard++;
+    else currentCard = 0;
+    renderCard();
+  }
+  function prevCard() {
+    if (currentCard > 0) currentCard--;
+    else currentCard = currentVocabList.length - 1;
+    renderCard();
+  }
+  function rateCard(rating) {
+    if (currentVocabList.length === 0) return;
+    const card = currentVocabList[currentCard];
+    masteryMap[card.term] = rating;
+    updateState('masteryMap', masteryMap);
+    nextCard();
+  }
+  function filterVocab(type) {
+    document.querySelectorAll('.vocab-filter').forEach(f => f.classList.remove('active'));
+    event.target.classList.add('active');
+    if (type === 'all') currentVocabList = vocab;
+    else if (type === 'hard') currentVocabList = vocab.filter(c => masteryMap[c.term] === 'hard');
+    else currentVocabList = vocab.filter(c => c.domain === type);
+    currentCard = 0;
+    renderCard();
+  }
+
+  // ═══ STATUS UPDATES ═══
+  function updateStatuses() {
+    const s = getState();
+    // CR
+    const crScores = ['cr1-score', 'cr2-score', 'cr3-score', 'cr4-score'].filter(k => s[k] !== undefined);
+    document.getElementById('status-cr').textContent = crScores.length === 0 ? 'Not started' :
+      crScores.length === 4 ? `Complete (avg ${(crScores.reduce((t,k)=>t+parseInt(s[k]),0)/4).toFixed(1)}/3)` :
+      `${crScores.length} of 4 done`;
+    if (crScores.length === 4) document.getElementById('status-cr').classList.add('complete');
+
+    // Graph
+    const graphDone = s['graph-answers'] ? Object.keys(s['graph-answers']).filter(k => !k.includes('-q')).length : 0;
+    document.getElementById('status-graph').textContent = graphDone === 0 ? 'Not started' :
+      graphDone === 10 ? 'All 10 complete ✓' : `${graphDone} of 10 done`;
+    if (graphDone === 10) document.getElementById('status-graph').classList.add('complete');
+
+    // Vocab
+    const vocabDone = s.masteryMap ? Object.keys(s.masteryMap).length : 0;
+    document.getElementById('status-vocab').textContent = vocabDone === 0 ? 'Not started' :
+      `${vocabDone} of 40 rated`;
+    if (vocabDone >= 30) document.getElementById('status-vocab').classList.add('complete');
+
+    // Cluster — estimate based on reveals clicked (simple heuristic)
+    // (No explicit tracking for this one — just marks 'explored' once they've used the tab)
+    if (s.clusterVisited) {
+      document.getElementById('status-cluster').textContent = 'In progress';
+    }
+  }
+
+  // ═══ INIT ═══
+  window.addEventListener('load', () => {
+    // Restore CR textareas
+    const s = getState();
+    Object.entries(s).forEach(([k, v]) => {
+      if (k.startsWith('text-')) {
+        const id = k.replace('text-', '');
+        const ta = document.querySelector(`.cer-textarea[data-save="${id}"]`);
+        if (ta) ta.value = v;
+      }
+      if (k.endsWith('-score') && k.startsWith('cr')) {
+        // Restore score buttons
+        const crId = k.replace('-score', '');
+        document.querySelectorAll('.score-btn').forEach(btn => {
+          if (btn.textContent === v && btn.getAttribute('onclick')?.includes(`'${crId}'`)) {
+            btn.classList.add('selected');
+          }
+        });
+      }
+      if (k === 'graph-answers') graphAnswers = v;
+    });
+    updateStatuses();
+
+    // Track cluster visits
+    document.querySelector('.tab[data-tab="cluster"]').addEventListener('click', () => {
+      updateState('clusterVisited', true);
+    });
+  });
+</script>
+
+</body>
+</html>
